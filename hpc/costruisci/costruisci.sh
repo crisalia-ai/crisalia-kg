@@ -12,7 +12,7 @@ while [ $# -gt 0 ]; do
 done
 [ -n "$OUT" ] || { echo "serve --out DIR"; exit 2; }
 [ -s "$CONF" ] || { echo "configurazione non trovata: $CONF"; exit 2; }
-case $OUT in /tmp/*) echo "cartella non ammessa: $OUT"; exit 2 ;; esac
+[ $PROVA -eq 1 ] || case $OUT in /tmp/*) echo "cartella non ammessa: $OUT"; exit 2 ;; esac
 eval "$(python3 "$WT/hpc/costruisci/leggi_config.py" "$CONF" ${SOST[@]+--sostituisci "${SOST[@]}"})"
 [ -n "$CAMP" ] || CAMP=$CFG_INGRESSI_CATALOGO
 if [ $ALBERO -eq 0 ]; then
