@@ -1,0 +1,30 @@
+conversione:
+  dispositivo: cpu
+  ocr: false
+
+blocchi:
+  correzioni_22_09: false
+lettore_testo:
+  riserva: pypdfium2
+  tolleranza_verticale_pt: 1.0
+  rapporto_min: 0.5
+  rapporto_max: 2.0
+  sovrapposizione_duplicato: 0.5
+  soglia_identita: 0.6
+  soglia_pagina_illeggibile: 0.2
+  unione_distanza_max: 0.6
+  unione_sovrapposizione_verticale: 0.5
+parole_chiave:
+  max_token: 4
+  fondi_frammenti: false
+  scarta_solo_tabella: false
+figure:
+  max_nuovi_token: 220
+riferimenti:
+  funzione_estesa: false
+
+copia_docling:
+  modo: usa
+  cartella: <path-to-docling-copy>
+  vietate:
+    - <path-to-publication-repository>

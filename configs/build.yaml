@@ -1,0 +1,85 @@
+ambiente:
+  attiva: <path-to-environment-activation-script>
+  jdk: <path-to-jdk-21>
+  jdk_maggiore: 21
+  neo4j: <path-to-neo4j-5.26>
+  neo4j_versione: 5.26
+  neo4j_heap: 12g
+  neo4j_pagecache: 24g
+  import_offheap: 32g
+
+slurm:
+  partizione: <slurm-partition>
+  escludi:
+
+ingressi:
+  catalogo: <path-to-catalogue.tsv>
+  frame: <path-to-frame.tsv>
+  zip_cartella: <path-to-akn-zip-folder>
+  tempo_config:
+  allegati_config:
+  k_dichiarati: configs/declared_unreadable_acts.tsv
+  v1_csv: <path-to-previous-release-csv>
+
+fasi:
+  scarica: 0
+  catalogo: 0
+  lettura: 0
+  esporta: 1
+  controlli_k: 1
+  cypher: 1
+  correggi: 1
+  misura_soltanto: 0
+
+regole:
+  espressioni: configs/corrections.yaml
+  r1: 1
+  r2: 1
+  r3: 1
+  r4: 1
+  r5: 1
+  r6: 1
+  r0: 1
+  r1b: 1
+  r3b: 1
+  r8: 1
+
+controlli:
+  k_campione:
+
+risorse:
+  n_sm: 96
+  sm_contemporanei:
+  t_sm: 12:00:00
+  mem_sm: 6G
+  limite_atto_s: 7200
+  n_gw: 32
+  t_gw: 12:00:00
+  mem_gw: 10G
+  fino_gw: 39600
+  mem_gp: 8G
+  t_gp: 04:00:00
+  gp_contemporanei: 6
+  mem_gr: 16G
+  t_gr: 04:00:00
+  mem_unione: 8G
+  t_unione: 04:00:00
+  cpu_esporta: 2
+  mem_esporta: 48G
+  t_esporta: 02:00:00
+  mem_marca: 8G
+  t_marca: 04:00:00
+  cpu_istanza: 8
+  mem_istanza: 48G
+  t_istanza: 03:00:00
+  mem_correggi: 8G
+  t_correggi: 02:00:00
+  mem_cypher: 4G
+  t_cypher: 02:00:00
+  t_finale: 02:00:00
+
+atteso:
+  nodi:
+  archi:
+  impronta:
+  unione_riferimento:

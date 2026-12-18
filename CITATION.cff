@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "CRISALIA-KG: construction pipeline"
+type: software
+authors:
+  - name: "CRISALIA-KG authors"
+    email: umberto.ferraro@uniroma1.it
+license: Apache-2.0
+version: 1.0.0
+doi: 10.5281/zenodo.25373610
+repository-code: "https://github.com/crisalia-ai/crisalia-kg"

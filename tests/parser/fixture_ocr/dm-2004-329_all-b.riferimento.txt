@@ -1,0 +1,32 @@
+ALLEGATO B
+TABELLA – Frequenze della riqualificazione periodica delle attrezzature a pressione (articolo 10, comma 3 e 5)
+ATTREZZATURE/INSIEMI CONTENENTI FLUIDI DEL GRUPPO 2
+(D.lgs. 93/2000 art. 3)
+Recipienti/insiemi contenenti gas compressi, liquefatti o discolti o vapori diversi dal vapor d'acqua classificati in III e IV categoria e recipienti di vapore d'acqua e d'acqua surriscaldata appartenenti alle categorie dalla I alla IV
+Frequenza ispezioni:
+– ogni 3 anni: verifica di funzionamento
+– ogni 10 anni: verifica d'integrità
+Recipienti/insiemi contenenti gas compressi, liquefatti o discolti o vapori diversi dal vapor d'acqua classificati in I e II categoria
+Frequenza ispezioni:
+– ogni 4 anni: verifica di funzionamento
+– ogni 10 anni: verifica d'integrità
+Generatori di vapor d'acqua.
+Frequenza ispezioni.
+– ogni 2 anni: verifica di funzionamento e visita interna
+– ogni 10 anni: verifica di integrità
+Tubazioni gas, vapori e liquidi surriscaldati classificati nella III categoria.
+Frequenza ispezioni:
+– per TS ≤ 350 °C, ogni 10 anni: verifica di integrità
+– per TS > 350 °C, ogni 5 anni: verifica di funzionamento
+ogni 10 anni: verifica di integrità
+Tubazioni per liquidi
+Nessuna verifica
+Recipienti per liquidi
+Nessuna verifica
+Bombole per apparecchi respiratori
+– Per uso subacqueo: Revisione iniziale dopo 4 anni
+Revisioni successive ogni 2 anni
+– Per uso non subacqueo: revisione ogni 10 anni.
+Estintori portatili
+– Gas non corrosivi: revisione ogni 10 anni
+– Gas corrosivi: revisione ogni 3 anni

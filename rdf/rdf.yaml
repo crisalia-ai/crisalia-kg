@@ -1,0 +1,11 @@
+namespace:
+  dati: "https://w3id.org/crisalia-kg/id/"
+  vocabolario: "https://w3id.org/crisalia-kg/vocab#"
+ontologie:
+  eli: {iri: "http://data.europa.eu/eli/ontology#", versione: "1.5", file: "eli_cellar.owl",
+        sorgente: "http://publications.europa.eu/resource/distribution/eli/owl/owl/eli.owl",
+        sha256: "35bba63a0945e089817ddeb25512d31bfa101344282a4dfbce58e92ad756111c"}
+  time: {iri: "http://www.w3.org/2006/time#", versione: "REC 2017-10-19 (versionIRI time#2016, dct:modified 2017-04-06)",
+         file: "time.ttl", sorgente: "https://www.w3.org/2006/time",
+         sha256: "251bd6970b0d7a5efa97ff681afe81a297df85deab3d860fa4f8eeba72d8f16c"}
+separatore_liste: "\x1f"

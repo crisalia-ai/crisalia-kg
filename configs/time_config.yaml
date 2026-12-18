@@ -1,0 +1,52 @@
+zero_vera:
+  modo: stato
+  stato: sostituito_stesso_giorno
+
+date_prima_dell_abrogante:
+  soglia_giorni: 365
+  regola: effetto_prima_dell_abrogante
+
+novelle_tipo_posizione:
+  modo: dichiarato
+
+novelle_finestra:
+  giorni: 15
+
+data_fonte_non_plausibile:
+  data_minima: "1861-01-01"
+  scarto_anni: 160
+  valore: anno_atto
+  limite_inferiore: data_atto_catalogo
+  regola_evento: anno_atto_scarto_160_anni
+  regola_intervallo: anno_atto_scarto_160_anni
+  flag_intervallo: anno_atto_scarto_160
+
+abrogante_regio:
+  coppie: {dl: rdl, dlgs: rdlgs}
+  regola: abrogante_regio_da_evento
+
+conferma_abrogazione:
+  flag: conferma_abrogazione
+  flag_ricompare: ricompare_dopo_abrogazione
+  flag_per_figli: abrogato_per_figli
+  flag_atto: abrogato_con_l_atto_D3
+  max_caratteri: 400
+
+stato_ricavato:
+  stato: abrogato
+  regola: atto_senza_articoli_vigenti
+  regola_dopo_correzione: atto_senza_articoli_vigenti_dopo_correzione_testo
+  data_dopo_correzione: data_conferma_abrogazione
+
+abrogante_omonimo:
+  modo: href_evento
+  regola: abrogante_href_evento
+
+abrogante_omonimo_dubbio:
+  valore: non_corretti
+  motivo: "omonimo di altro tipo letto, nessun href dell'evento"
+  motivo_tutti: "omonimo di altro tipo letto, correzione non verificata"
+
+novelle_senza_cambiamento:
+  modo: flag
+  flag: novella_senza_cambiamento

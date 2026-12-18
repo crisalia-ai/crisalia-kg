@@ -1,0 +1,88 @@
+versione: 1
+
+r1:
+  segnaposto:
+    flags: i
+    regex: |-
+      ^[\s\(\["'«]*DECRETO\s+DECADUTO
+  stato: decaduto
+  flag: decaduto_da_testo
+  regola_atto: decaduto_da_testo
+  prefisso_preambolo: pre-
+
+r2:
+  da_classe_r3:
+    corte: corte_costituzionale
+    decadenza: decadenza
+  flag: auto_modifica
+
+r3:
+  nota_redazionale:
+    regex: |-
+      ^\(\(\s*(?:\d+[a-z\-]*\.\s+|[a-z](?:-[a-z]+)?\)\s+)?[A-ZÀ-Ù][A-ZÀ-Ù\.']+\s+[A-ZÀ-Ù\.']{2,}
+  parola:
+    regex: |-
+      [A-Za-zÀ-ÿ]{2,}
+  regole:
+    - {classe: formato_grafico, su: testo, flags: i, regex: 'FORMATO\s+GRAFICO'}
+    - {classe: decadenza, su: nota, maiuscolo: true, regex: 'DECADUT|DECADENZA'}
+    - {classe: corte_costituzionale, su: nota, maiuscolo: true, regex: 'CORTE\s+COSTITUZIONALE|ILLEGITTIMIT'}
+    - {classe: abrogazione_soppressione, su: nota, maiuscolo: true, regex: '\bABROGA|\bSOPPRESS|\bREVOCAT|\bABOLIT'}
+    - {classe: sostituzione, su: nota, maiuscolo: true, regex: '\bSOSTITU'}
+    - classe: modifica
+      su: nota
+      maiuscolo: true
+      regex: '\bMODIFIC'
+      togli:
+        regex: 'CONVERTIT[OA],?\s+CON\s+MODIFICAZIONI|COME\s+MODIFICAT[OAIE]'
+  classe_nota_altro: altro
+  classe_senza_parole: altro
+  classe_testo: inserimento
+
+r4:
+  flag_novella: novella_senza_cambiamento
+
+r5:
+  flags: i
+  regex: |-
+    \b(\d{1,2})\s*(?:°|º|O\b)?\s+(GENNAIO|FEBBRAIO|MARZO|APRILE|MAGGIO|GIUGNO|LUGLIO|AGOSTO|SETTEMBRE|OTTOBRE|NOVEMBRE|DICEMBRE)\s+(\d{4})\s*,?\s*N\s*\.?\s*(?:[IVXLCDM]+\s*\(\s*)?(\d+)
+  mesi: [GENNAIO, FEBBRAIO, MARZO, APRILE, MAGGIO, GIUGNO, LUGLIO, AGOSTO, SETTEMBRE, OTTOBRE, NOVEMBRE, DICEMBRE]
+  finestra_giorni: 15
+  metodo_atti: atto_citato_nota
+
+r6:
+  origini: [testo, preambolo, parte_non_letta]
+  prefisso_ripiego: ripiego
+  stato: anacronistica
+  causa: citazione_anacronistica
+  regola: anacronismo
+  codice_civile:
+    atto_nuovo: rd-1942-262
+    atto_vecchio: rd-1865-2358
+    regola: codice_civile_1865
+    livello: atto
+
+r0:
+  flag_sostituito_stesso_giorno: solo_in_versione_sostituita_stesso_giorno
+  stato_sostituito_stesso_giorno: sostituito_stesso_giorno
+  stato: duplicato_rinumerazione
+  flag: duplicato_rinumerazione
+  regola: R0
+
+r1b:
+  prefisso_comma: co-
+  regola: R1b
+
+r3b:
+  classe: modifica
+  prefissi_end: [all-, annesso-]
+  titolo:
+    regex: |-
+      ^\(\(\s*(?:NUOVA\s+)?(?:ALLEGATO|TABELLA)\b
+  parola_maiuscola:
+    regex: |-
+      MODIFIC
+  regola: R3b
+
+r8:
+  regola: R8

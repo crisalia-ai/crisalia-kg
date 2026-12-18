@@ -1,0 +1,7 @@
+date_annessi:
+  regola_d5: false
+  soglia_versione_tardiva_giorni: 365
+allegati_testo:
+  parola_minimo_lettere: 2
+  soglia_leggibile_parole: 20
+  soglia_rinvio_parole: 40

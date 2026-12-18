@@ -1,0 +1,78 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crisalia-kg"
+version = "1.0.0"
+description = "Construction pipeline of a temporal knowledge graph of Italian legislation from Normattiva Akoma Ntoso packages"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = "==3.12.*"
+dependencies = [
+    "PyYAML==6.0.3",
+    "requests==2.34.2",
+    "lxml==6.1.1",
+    "jsonschema==4.26.0",
+    "pypdfium2==5.11.0",
+    "pdfplumber==0.11.10",
+    "pillow==12.3.0",
+]
+
+[project.optional-dependencies]
+neo4j = ["neo4j==6.2.0"]
+pdf = ["docling==2.110.0", "rapidocr==3.9.1"]
+rdf = ["pyoxigraph==0.5.14", "rdflib==7.6.0"]
+test = ["pytest==9.1.1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E731", "E741"]
+
+[tool.ruff.lint.per-file-ignores]
+"rdf/sparql_sottoinsieme.py" = ["E501"]
+"rdf/verifica_rdf.py" = ["E501"]
+"src/extraction/law_extractor.py" = ["E501", "F401"]
+"src/parser/completezza_grezza.py" = ["F401", "F841"]
+"src/parser/controlli_forma.py" = ["F841"]
+"src/parser/lettori/akn.py" = ["F401"]
+"src/parser/lettori/pdf_allegati.py" = ["F401"]
+"src/parser/struttura.py" = ["F841"]
+"src/ricerca_normattiva/annessi_data.py" = ["F401"]
+"src/ricerca_normattiva/correggi.py" = ["F841"]
+"src/ricerca_normattiva/download_packages.py" = ["F841"]
+"src/ricerca_normattiva/grafo_esporta.py" = ["E501"]
+"src/ricerca_normattiva/grandi.py" = ["F401"]
+"src/ricerca_normattiva/reading.py" = ["F401"]
+"src/ricerca_normattiva/reading_report.py" = ["E501"]
+"src/ricerca_normattiva/repeal_dates.py" = ["F401"]
+"tests/parser/conftest.py" = ["E402"]
+"tests/parser/test_annex_graphic_placeholder.py" = ["F401"]
+"tests/parser/test_annex_id_from_label.py" = ["F401"]
+"tests/parser/test_formex.py" = ["E501"]
+"tests/parser/test_gate_voce.py" = ["E402"]
+"tests/parser/test_punti_allegati.py" = ["F401"]
+"tests/parser/test_reading_partitions.py" = ["F401"]
+"tests/parser/test_rendi.py" = ["E402"]
+"tests/parser/test_testo.py" = ["E501"]
+"tests/parser/test_text_from_textualmod.py" = ["F401"]
+"tests/ricerca_normattiva/test_annex_point_corrections.py" = ["E501"]
+"tests/ricerca_normattiva/test_annex_repeal_date.py" = ["F841"]
+"tests/ricerca_normattiva/test_annex_text.py" = ["F841"]
+"tests/ricerca_normattiva/test_build_pieces.py" = ["E402"]
+"tests/ricerca_normattiva/test_citation_origin.py" = ["E501"]
+"tests/ricerca_normattiva/test_implausible_event_dates.py" = ["E501", "F401"]
+"tests/ricerca_normattiva/test_storicizza.py" = ["E501"]
+"tests/ricerca_normattiva/test_unread_annex.py" = ["E501"]

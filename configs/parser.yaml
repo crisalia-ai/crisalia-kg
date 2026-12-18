@@ -1,0 +1,1187 @@
+percorsi:
+  source_raw: <path-to-raw-sources>
+  deliverable_consegnato: <path-to-published-package>
+  atti_consegnati_json: <path-to-published-acts-json>
+  source_articles: <path-to-reference-articles>
+  akn_scaricati: work/fase0/akn
+  akn_cache: work/akn_cache
+  estrai_cache: <path-to-extraction-cache>
+  registro_aggiunti: configs/atti_aggiunti.yaml
+  fonti_aggiunte: <path-to-added-sources>
+  lavoro_aggiunti: <path-to-added-acts-workdir>
+  metadata_normattiva_ramo_a: <path-to-publication-metadata>
+  corpus_ramo_a: <path-to-publication-corpus>
+  radice_ramo_a: <path-to-publication-repository>
+  gazzetta_pdf: <path-to-official-gazette-pdf>
+
+alfabeto_giuridico: "abcdefghilmnopqrstuvz"
+
+numeri_romani_massimo: 99
+
+suffissi_latini: [bis, ter, quater, quinquies, sexies, septies, octies, novies, decies,
+                  undecies, duodecies, terdecies, quaterdecies, quinquiesdecies,
+                  sexiesdecies, septiesdecies, duodevicies, undevicies, vicies,
+                  viciessemel, viciesbis]
+
+articoli_senza_numero:
+  disposizione transitoria: disposizione-transitoria
+  articolo addizionale: articolo-addizionale
+  addizionale: articolo-addizionale
+
+sinonimi_suffissi:
+  nonies: novies
+  quindecies: quinquiesdecies
+  sedecies: sexiesdecies
+  sexdecies: sexiesdecies
+  septdecies: septiesdecies
+  quattuordecies: quaterdecies
+  noniesdecies: undevicies
+  viciesimus: vicies
+  octiesdecies: duodevicies
+  noviesdecies: undevicies
+
+testo_vuoto: '^\s*(?:\(\(|\)\))?\s*$'
+
+novelle:
+  introduttori:
+    - '\b(?:sostituit|inserit|aggiunt|premess|aggiornat)[oaie]\b[^"“«\n]{0,80}?\b(?:dal|dalla|dai|dalle|il|la|i|le|l|lo|gli)\s+seguent[ei]\b'
+    - '\b(?:sostituit|modificat|riformulat)[oaie]\s+come\s+segue\b'
+    - '\b(?:è|e'')\s+così\s+(?:sostituit|modificat)[oaie]\b'
+  distanza: 40
+  introduttore_strutturale: '(?i)\b(?:articol[oi]|comm[ai]|letter[ae]|numer[oi]|titol[oi]|cap[oi]|sezion[ei]|allegat[oi])\b'
+  introduttore_di_parole: '(?i)\b(?:parol[ae]|period[oi]|fras[ei]|cifr[ae]|capovers[oi]|rubric[ae])\b'
+  introduttore_di_parole_con_etichetta: '(?i)\b(?:parol[ae]|cifr[ae])\b'
+  etichetta_strutturale: '^\s*(?:(?i:titolo|capo|sezione|allegato)\s+(?:[IVXLC]+|\d+|[A-Z])\b|Art(?:icolo|\.)\s*\d|\d+(?:\.\d+)*(?:-[a-z]+)?\.\s|\d+(?:-[a-z]+)?\)\s|[a-z]{1,2}(?:-[a-z]+)?\)\s)'
+  apertura_composta: '^\s*(?:(?i:titolo|capo|sezione|allegato)\s+(?:[IVXLC]+|\d+|[A-Z])\b|Art(?:icolo|\.)\s*(?:\d|unico\b)|(?i:art(?:icolo|\.)?)\s*(?:\d+[\w-]*|(?i:unico\b))\s*(?:\(|\.|[-–—]))'
+  articolo_senza_art: '^\s*\d+(?:-[a-z]+)?\.?\s*\((?!\()[^()]{3,300}\)\s*\.?\s*[-–—]'
+  annidata_introduzione: ':\s*$'
+  introduttore_articolo_intero:
+    - '(?i)\bdopo\s+(?:l[''’]\s*|il\s+|la\s+|lo\s+)(?:(?:articolo|allegato)\s+(?:\d+|(?-i:[A-Z]\b))|(?:capo|titolo|sezione)\s+(?:\d+|(?-i:[IVXLC]+\b)))[^;:]{0,300}?\b(?:inserit|aggiunt)[oiae]\b'
+    - '(?i)(?:^\s*(?:(?:[a-z]{1,2}(?:-[a-z]+)?|\d+)\)\s*)?|,\s*)(?:(?:l[''’]\s*(?:articolo|allegato)|il\s+(?:capo|titolo)|la\s+sezione)\s+(?:\d+|(?-i:[A-Z]\b|[IVXLC]+\b))(?!\s*,?\s*(?:comm[ai]|letter[ae]|numer[oi]|period[oi]|parol[ae]|capovers[oi]|primo|secondo|terzo|ultimo))|(?:gli\s+articoli|gli\s+allegati)\s+(?:da\s+)?\d+)[^:;]{0,300}?\b(?:e[''’]|è|sono)\s+(?:interamente\s+)?(?:sostituit|riscritt|rinominat)[oiae]\b'
+  aperture: ['"', '“', '«']
+  chiusure: ['"', '”', '»']
+  chiusure_dichiarate:
+    - atto: dl-2010-78
+      articolo: "8"
+      comma: "9"
+      fine: "di concerto con il Ministero dell'economia e delle finanze."
+      motivo: "l'AKN di Normattiva non ha la virgoletta di chiusura della novella del comma 9 e mette i commi 10-13 nello stesso capoverso: senza la chiusura la novella si prenderebbe i commi 10, 11, 11-bis, 12, 13 e il resto dell'articolo 8"
+      prova: "AKN 010G0101_20261022.xml, art_8__para_9: la citazione «Gli enti di previdenza inclusi tra le pubbliche amministrazioni ...» si apre senza chiudersi e il suo ultimo periodo («La ricognizione e' effettuata con le modalita' previste con decreto del Ministero del lavoro e delle politiche sociali, di concerto con il Ministero dell'economia e delle finanze.») e seguito, a capo, da «10. Al fine di rafforzare la separazione ...», un comma nuovo con la sua numerazione e un altro argomento (art. 16 d.lgs. 165/2001)"
+    - atto: dl-2010-78
+      articolo: "8"
+      comma: "9"
+      fine: "di concerto con il Ministro dell'economia e delle finanze."
+      motivo: "nella versione originale (2010-07-27) la novella del comma 9 non ha la virgoletta di chiusura e finisce con «Ministro» invece di «Ministero»: senza la chiusura si prenderebbe i commi 10-15-bis dell'articolo 8"
+      prova: "AKN 010G0101_20100727.xml, art_8__para_4 (tutto l'articolo 8 e in un capoverso, i commi a capo): «9. All'articolo 2, commi 222, della legge 23 dicembre 2009, n. 191, dopo il sedicesimo periodo sono inseriti i seguenti periodi: \"Gli enti di previdenza inclusi tra le pubbliche amministrazioni di cui all'art. 1, comma 2, ... La ricognizione e' effettuata con le modalita' previste con decreto del Ministero del lavoro e delle politiche sociali, di concerto con il Ministro dell'economia e delle finanze.» seguito, a capo, da «10. Al fine di rafforzare la separazione tra funzione di indirizzo politico-amministrativo e gestione amministrativa, all'articolo 16, comma 1, del decreto legislativo 30 marzo 2001, n. 165 ...», un comma nuovo con la sua numerazione e un altro argomento"
+    - atto: dl-2010-78
+      articolo: "9"
+      comma: "9"
+      fine: "e del 100 per cento a decorrere dall'anno 2015."
+      motivo: "come per l'art. 8, comma 9: la citazione della lettera «dopo il primo periodo sono aggiunti i seguenti: ...» non ha la virgoletta di chiusura nell'AKN, e i commi 10, 11, 12, 15, 15-bis sono nello stesso capoverso"
+      prova: "AKN 010G0101_20261022.xml, art_9__para_9: l'ultimo periodo della citazione («La predetta facolta' assunzionale e' fissata nella misura del 50 per cento per l'anno 2014 e del 100 per cento a decorrere dall'anno 2015.») e seguito, a capo, da «10. Resta fermo quanto previsto dall'articolo 35, comma 3, del decreto-legge 30 dicembre 2008, n. 207», un comma nuovo con la sua numerazione, che non puo far parte di una modifica al comma 14 dell'art. 66 del dl 112/2008"
+
+vigenza:
+  decorrenze_dichiarate:
+    - atto: legge-1973-366
+      abrogato_da: dlgs-2021-36
+      data_letta: "2022-07-01"
+      data: "2023-07-01"
+      motivo: "la data letta e' quella del primo file con il segnaposto (073U0366_20220701.xml); le note AGGIORNAMENTO (3) e (5) dello stesso file dicono che l'abrogazione e' stata prorogata dal 1 luglio 2022 al 1 gennaio 2023 (DL 73/2021) e poi al 1 luglio 2023 (DL 198/2022), e l'art. 52 c.1 del d.lgs. 36/2021 corrente fissa il 1 luglio 2023; non esiste una versione del 366 con la data 2023-07-01 (stessa espressione 2022-07-01 fino al 20261025)"
+      prova: "AKN 073U0366_20220701.xml (e le successive 073U0366_20220703.xml, 073U0366_20220718.xml, 073U0366_20221115.xml, tutte con 20 segnaposti PROVVEDIMENTO ABROGATO): nota AGGIORNAMENTO (5) «Il D.Lgs. 28 febbraio 2021, n. 36, come modificato dal D.L. 29 dicembre 2022, n. 198, ha disposto (con l'art. 52, comma 1) che l'abrogazione del presente provvedimento e' prorogata dal 1° gennaio 2023 al 1° luglio 2023.»; AKN 21G00043_20261025.xml, art. 52 c.1: «1. ((A decorrere)) dal 1° luglio 2023 sono abrogati: a) la legge 14 giugno 1973, n. 366;»"
+
+struttura:
+  voce_incollata: {prima: ';\s*', dopo: '\)\s*,?\s*', etichetta_in_testa: '(?:[a-z]{1,2}|\d+)\)'}
+  rinvio_aperto: '\b(?:lettere?|lett\.|numeri?)\s+(?:[a-z]{1,2}(?:-[a-z]+)?\)|\d+(?:-[a-z]+)?\))(?:\s*,\s*(?:[a-z]{1,2}(?:-[a-z]+)?\)|\d+(?:-[a-z]+)?\)))*\s*(?:,|\be|\bed)\s*$'
+
+paragrafi_spezzati:
+  inizio: '[“"«]?[a-zà-ù]'
+  chiude: '[.;:!?»”"'')\]]\s*$'
+  etichetta: '^\(?[a-z](?:-?(?:bis|ter|quater|quinquies|sexies))?\)\s'
+  etichetta_con_numero: '^[a-z]\s?\d+\)\s'
+  preambolo_seguito: '(?i)e|di concerto con'
+  ministro: '(?i)il ministro\b'
+  firma: 'F.to'
+  formule_dispositivo: '(?:SANCISCE ACCORDO|Sancisce accordo|SI CONVIENE|CHIEDE|RITIENE|È DELL[’'']AVVISO|AUSPICA|DECRETA|(?i:tenuto conto che))'
+  voce_breve: 30
+  campo_modulo: '\.{5,}|_{5,}'
+  voce_modulo: '(?!n\.)[a-z]\.\s+[A-ZÀ-Ý]'
+  quota_maiuscolo: 0.9
+  rinvio_troncato: '\b(?:al|ai|agli|alla|alle|all[''’]|dal|dai|dagli|dall[''’]|del|dei|degli|dell[''’])\s*(?:articol[oi]|art\.|punt[oi]|paragraf[oi]|comm[ai]|allegat[oi]|tabell[ae])\s*$'
+  numero_del_rinvio: '^\d+(?:\.\d+)*(?:-[a-z]+)?(?:\.{1,2}|,|\s|$)'
+  unioni_forzate:
+    - {atto: asr-2022-142, prima: "e, in particolare", dopo: "tra le Regioni",
+       motivo: "voce f) del Word che continua nel paragrafo dopo, numerato anche lui"}
+    - {atto: di-2011-02-04, prima: "di cui al suddetto punto 3,", dopo: "descritti in termini",
+       motivo: "voce b) che continua; la «a)» del paragrafo dopo è la numerazione di Word che ricomincia"}
+    - {atto: asr-2016-128, prima: "di gestione dei gruppi, di", togli: "1", dopo: "negoziazione e di problem-solving",
+       motivo: "frase spezzata da un numero di pagina («1») finito in mezzo"}
+
+tabelle_unite:
+  righe_prima_dell_intestazione: 4
+
+testo_da_atto_modificante_citazione: '"(?P<testo>[^"]+)"'
+testo_da_atto_modificante_somiglianza: 0.8
+testo_da_atto_modificante:
+  - atto: dlgs-1996-494
+    articolo: "8"
+    comma: "1"
+    alinea: {file: 000G0026_20000517.xml, eId: art_7__para_1,
+             sha256: 4cc9e198a931cb56700142f2bc5ca7c038641c99028c8ab91f843fb25f17c1b5}
+    lettere: {versione: "20000418", lettere: [a, b, c, d, e, f, g, h]}
+    prova: "D.Lgs. 19 novembre 1999, n. 528, art. 7, comma 1: «all'articolo 8, comma 1, … l'alinea e' sostituito dal seguente»: le lettere restano in vigore; la nota all'art. 7 riporta il testo vigente dell'art. 8 con le lettere a)-h)"
+
+
+lacune_da_atto_modificante:
+  soglia: 0.8
+  parole_dopo: 3
+  parole_inizio: 4
+  parole_prima: 10
+  parole_rinvio: [articolo, articoli, art, comma, commi, punto, punti, paragrafo, allegato, lettera, numero]
+  sostituzione_parole: '«(?P<vecchie>[^»]+)»[^«]*«(?P<nuove>[^»]+)»'
+  casi: []
+
+lettere_da_versione_precedente:
+  - atto: dlgs-1996-494
+    articolo: "9"
+    comma: "1"
+    lettere: [a, b, c]
+    versione: "20000418"
+    prova: "D.Lgs. 19 novembre 1999, n. 528, art. 8, comma 1: lettera a), «al comma 1, l'alinea è sostituito dal seguente»; lettera b), «al comma 1, dopo la lettera c) e' aggiunta la seguente; c-bis) …»: le lettere a)-c) restano in vigore"
+
+parole_spezzate_celle:
+  - {atto: dlgs-2008-81, cella: "sensibilizzazio ne", unita: "sensibilizzazione"}
+  - {atto: dlgs-2008-81, cella: "Isopropilidenedifen olo", unita: "Isopropilidenedifenolo"}
+  - {atto: lg-2012-03-07, cella: "fonoisola nte", unita: "fonoisolante"}
+
+accenti:
+  apostrofi: ["'", "’"]
+  acuto_finali: [che, tre]
+  invariati: ["po'"]
+  da_non_normalizzare: ["de'"]
+  forme: {"ne'": "né", "se'": "sé"}
+  eccezioni_forme: []
+
+spazi_punteggiatura: '(?<=[^\s.,;:])[ \t]+(?=[,;:](?:\s|$)|\.(?!\s?\.)(?:\s|$))'
+
+voce:
+  estensioni: [".md", ".json", ".jsonl", ".txt", ".csv", ".py", ".yaml", ".yml", ".sh", ".sbatch", ".xlsx"]
+  chiavi_vietate: ["_interno"]
+  stringhe: ["⚠", "riconoscimento ottico", "Commento personale", "needs_review", "nota_fonte"]
+  regex:
+    - "[\U0001F000-\U0001FAFF⚠️✅❌❗]"
+    - "\\b(?:ABROGAT|SOPPRESS)[OAIE]\\s+(?:DA[A-Z]*|DALL['’]|D\\.\\s*L)"
+    - "\\(\\("
+    - "\\bHA\\s+CONFERMATO\\s+L['’]ABROGAZIONE\\b"
+  forme_di_stato:
+    - "(?i)[(\\[]\\s*abrogat\\w*\\s*[)\\]]"
+    - "(?i)^\\s*abrogat[oaie](?:\\s+dal\\b|\\s*\\()"
+    - "^\\s*Abrogat[oaie]\\s*$"
+  frasi_valutative:
+    - "il senso del testo"
+    - "è stato verificato"
+    - "e' stato verificato"
+    - "potrebbe non essere fedele"
+    - "sono possibili imperfezioni"
+    - "per il testo ufficiale fa fede"
+    - "testo ricavato da"
+  accenti_residui: true
+
+rendi:
+  sigle:
+    dlgs: "D.Lgs."
+    dpr: "D.P.R."
+    rd: "R.D."
+    dl: "D.L."
+    legge: "L."
+    dm: "D.M."
+    di: "D.I."
+    dd: "D.D."
+    dpcm: "D.P.C.M."
+    asr: "Accordo Stato-Regioni"
+    dr: "D.D."
+    lg: "Linea guida"
+    did: "Decreto interdirettoriale"
+
+
+
+
+
+
+abrogazione:
+  segnaposto: "^\\s*\\(\\(\\s*(?:PROVVEDIMENTO|PROVVEIDMENTO|PPROVVEDIMENTO|PROVVIDEMENTO|PROVVEIMENTO|PROVVEDIMNTO|PROVVEDIMANTO|PROVVEDIEMENTO|POROVVEDIMENTO|ARTICOLO|COMMA|CAPO|TITOLO|ALLEGATO)[^)]*ABROGAT"
+  intestazione_prima_del_segnaposto: '^\s*(?:(?i:tabell[ae]|elenc(?:o|hi)|allegat[oi]|prospett[oi]|quadr[oi])\b[^()]{0,60}?|[^()]{1,120}?-\s*(?i:art)\.\s*[^\s()]+)\s*(?=\(*\s*(?:PROVVEDIMENTO|PROVVEIDMENTO|PPROVVEDIMENTO|PROVVIDEMENTO|PROVVEIMENTO|PROVVEDIMNTO|PROVVEDIMANTO|PROVVEDIEMENTO|POROVVEDIMENTO|ARTICOL[OI]|ALLEGAT[OI]|TABELL[AE]|ELENC[OH]I?)\s+(?:ABROGAT|SOPPRESS)[OAIE]\b)'
+  segnaposto_dopo_intestazione: '(?=\(*\s*(?:PROVVEDIMENTO|PROVVEIDMENTO|PPROVVEDIMENTO|PROVVIDEMENTO|PROVVEIMENTO|PROVVEDIMNTO|PROVVEDIMANTO|PROVVEDIEMENTO|POROVVEDIMENTO|ARTICOL[OI]|ALLEGAT[OI]|TABELL[AE]|ELENC[OH]I?)\s+(?:ABROGAT|SOPPRESS)[OAIE]\b)'
+  segnaposto_partizione: '\(*\s*(?:ARTICOL[OI]|COMM[AI]|LETTER[AE]|NUMER[OI]|CAPO|CAPI|TITOL[OI]|SEZION[EI]|ALLEGAT[OI]|PROVVEDIMENTO|PROVVEIDMENTO|PPROVVEDIMENTO|PROVVIDEMENTO|PROVVEIMENTO|PROVVEDIMNTO|PROVVEDIMANTO|PROVVEDIEMENTO|POROVVEDIMENTO|PERIOD[OI]|PAROL[AE]|PUNT[OI]|CAPOVERS[OI]|TABELL[AE])\s+(?:ABROGAT|SOPPRESS)[OAIE]\b.*|.*\bHA\s+CONFERMATO\s+[Ll][''’]ABROGAZIONE\s+DEL(?:LA)?\s+PRESENTE\s+(?:ARTICOLO|COMMA|LETTERA|NUMERO|CAPO|ALLEGATO)\b.*'
+  contenitore: '[\s.]*\(*\s*(?:CAPO|TITOLO|SEZIONE|PARTE|LIBRO)\s+(?:ABROGAT|SOPPRESS)[OAIE]\b.*$'
+  frammento: '\(\(\.\.\.\)\)|\(*\s*(?:PERIOD[OI]|PAROL[AE]|NUMER[OI]|LETTER[AE]|COMM[AI]|CAPOVERS[OI])\s+(?:ABROGAT|SOPPRESS)[OAIE]\s+[A-Z0-9ÀÈÉÌÒÙ.,''’\s-]*?N\.\s*\d+(?:\s*,?\s*(?:CONVERTITO|COME\s+MODIFICAT[OA])[A-Z0-9ÀÈÉÌÒÙ.,''’\s-]*?N\.\s*\d+)*\s*\)*\s*[.;]?|(?<![A-Za-z0-9])[A-Z][A-Z0-9ÀÈÉÌÒÙ.,''’\s-]*?\bN\.\s*\d+\s+HA\s+CONFERMATO\s+[Ll][''’]ABROGAZIONE\s+DEL(?:LA)?\s+PRESENTE\s+(?:PERIOD[OI]|PAROL[AE]|CAPOVERS[OI])\s*[.;]?'
+  soppressione: '\(\(\s*(?:(?:\.\s*){3,}|…)\s*\)\)'
+  atto_abrogato_word: '^\s*ABROGAT[OA]\s+(?:DAL|DALLA|DALL[''’])'
+  articolo_abrogante_word: '\bART(?:ICOLO|\.)\s*(\d+(?:-?[a-z]+)?)\b'
+  tipi_equivalenti:
+    dm: [di]
+  caratteri_c1:
+    "\x93": "“"
+    "\x94": "”"
+    "\x95": "•"
+    "\x9b": "°"
+  avvisi_contenuto_assente:
+    - "(?i)\\(*\\s*parte di provvedimento in formato grafico\\s*\\)*"
+
+
+
+caratteri_simboli:
+  "\uf0a3": "☐"
+
+normattiva:
+  richiamo_orfano: '(?<=[.;:])\s*\((\d{1,3})\)\s*$'
+  pausa_secondi: 3.5
+  titolo_da_togliere: ['^\s*\(\(', '\)\)\s*$', '\(\s*[0-9]{2,3}[A-Z][0-9]{4,5}\s*\)\s*$']
+  rimando_spezzato: '\blett(?:era|ere)?\.?\s*$'
+  intestazione_allegato: '^\s*ALLEGATO\s+[\w]+(?:[\s-]+(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies))?\s*\.?\s*$'
+  rubrica_allegato_max: 200
+  rubrica_nel_corpo_max: 300
+  apparato_dopo_trattini: ['^AGGIORNAMENTO\b', '^Nota redazionale\b']
+  allegato_dentro_allegato: parte
+  allegato_senza_numero: '(?i)^\s*allegato\s*$'
+  numero_allegato_unico: unico
+  allegato_forme_ricerca:
+    tabelle: 'tabell[ae](?:\s+organic[ao])?'
+    stato_di_previsione: 'stat[oi]\s+di\s+(?:prima\s+)?previsione'
+    tariffa: 'tariff[ae]'
+    trattati_italiano: 'accord[oi](?:\s+collettiv[oi])?|convenzione|protocollo|trattato|scambio\s+di\s+note|dichiarazione|annesso'
+    trattati_altre_lingue: 'convention|accord|agreement|protocole|protocol|trait[ée]|declaration|d[ée]claration|arrangement'
+    statuto_regolamento: 'statuto|regolamento|istruzioni|norme'
+    contratto: 'contratt[oi](?:\s+collettiv[oi])?'
+    ruolo_pianta: 'ruol[oi](?:\s+(?:organic[oi]|normal[ei]))?|piant[ae](?:\s+organic[ae])?'
+    modificazioni: 'modificazioni|variant[ei]'
+    prospetti: 'prospett[oi]|quadr[oi]|specchi[o]?|elenc(?:o|hi)|modell[oi]|modul[oi]|programm[ai]|allegati|contributo'
+  allegato_altro_nome: '(?i)^\s*(?:tabella|elenco(?:\s+n\.)?)(?:\s+(\w+))?\s*$'
+  intestazione_altro_nome: '(?i)^\s*(?:allegato|tabella|elenco(?:\s+n\.)?|appendice)(?:\s+\w+)?\s*\.?\s*$'
+  etichetta_propria: '(?i)^(?:.*?-)?\s*(?P<tipo>Tabella|Elenco(?:\s+n\.)?|Appendice)\s+(?P<n>[A-Za-z]|\d+[A-Za-z]?|[IVXLC]+)\s*$'
+  parte_di_allegato: '(?i)^\s*allegato\s+\S+?\s*-'
+  contenuto_grafico_massimo: 400
+  attachment_indice: '(?i)\b(?:riepilogo\s+allegati|indice|sommario)\b'
+  parole_che_continuano: [di, del, dello, della, dei, degli, delle, a, ad, al, allo, alla, ai, agli, alle, da, dal,
+    dalla, dai, dalle, in, nel, nella, nei, nelle, con, su, sul, sulla, per, tra, fra, e, ed, o, il, lo, la, i, gli,
+    le, un, uno, una, che]
+  sezione_allegato: '(?i)^(?:[A-Z]\.\s|Parte\b)'
+  rubrica_nel_corpo: '^\(\s*[^()]{3,200}\)\s*\.?$'
+  richiamo_doppio: '\(\(\s*\(?\s*(\d{1,3}[a-z]?)\s*\)?\s*\)\)'
+  marcatori: '\(\(|\)\)'
+  richiamo_nota: '(?<![\w,])\((\d{1,3}[a-z]?)\)(?![\w])'
+  punteggiatura_dopo_marcatore: '[.,;:)”»]|"(?=[.,;:)])'
+  denominazioni:
+    dpr: DECRETO DEL PRESIDENTE DELLA REPUBBLICA
+    dlgs: DECRETO LEGISLATIVO
+    dl: DECRETO-LEGGE
+    legge: LEGGE
+    dpcm: DECRETO DEL PRESIDENTE DEL CONSIGLIO DEI MINISTRI
+
+ordinali:
+  primo: 1
+  secondo: 2
+  terzo: 3
+  quarto: 4
+  quinto: 5
+  sesto: 6
+  settimo: 7
+  ottavo: 8
+  nono: 9
+  decimo: 10
+  unico: 1
+
+atti:
+- id: dpr-1955-547
+  estremi:
+    tipo: dpr
+    numero: 547
+    anno: 1955
+    data: null
+    titolo: ''
+  sorgente: akn
+- id: dpr-1956-164
+  estremi:
+    tipo: dpr
+    numero: 164
+    anno: 1956
+    data: null
+    titolo: Norme per la prevenzione degli infortuni sul lavoro nelle costru
+  sorgente: akn
+- id: dpr-1956-303
+  estremi:
+    tipo: dpr
+    numero: 303
+    anno: 1956
+    data: null
+    titolo: ''
+  sorgente: akn
+- id: dlgs-1991-277
+  estremi:
+    tipo: dlgs
+    numero: 277
+    anno: 1991
+    data: null
+    titolo: Attuazione delle direttive n. 80/1107/CEE, n. 82/605/CEE, n. 83/
+  sorgente: akn
+- id: dlgs-1994-626
+  estremi:
+    tipo: dlgs
+    numero: 626
+    anno: 1994
+    data: null
+    titolo: Attuazione direttive CEE riguardanti il miglioramento della sicu
+  sorgente: akn
+- id: dlgs-1996-493
+  estremi:
+    tipo: dlgs
+    numero: 493
+    anno: 1996
+    data: null
+    titolo: Attuazione della direttiva 92/58/CEE concernente le prescrizioni
+  sorgente: akn
+- id: dlgs-1996-494
+  estremi:
+    tipo: dlgs
+    numero: 494
+    anno: 1996
+    data: null
+    titolo: Attuazione della direttiva 92/57/CEE concernente le prescrizioni
+  sorgente: akn
+- id: dlgs-2005-187
+  estremi:
+    tipo: dlgs
+    numero: 187
+    anno: 2005
+    data: null
+    titolo: Attuazione della direttiva 2002/44/CE sulle prescrizioni minime
+  sorgente: akn
+- id: dl-2006-223
+  estremi:
+    tipo: dl
+    numero: 223
+    anno: 2006
+    data: null
+    titolo: Disposizioni urgenti per il rilancio economico e sociale, per il
+  sorgente: akn
+- id: legge-2007-123
+  estremi:
+    tipo: legge
+    numero: 123
+    anno: 2007
+    data: null
+    titolo: Misure in tema di tutela della salute e della sicurezza sul lavo
+  sorgente: akn
+- id: dpr-2010-90
+  estremi:
+    tipo: dpr
+    numero: 90
+    anno: 2010
+    data: '2010-03-15'
+    titolo: Testo unico delle disposizioni regolamentari in materia di ordin
+  sorgente: akn
+- id: di-2011-02-04
+  estremi:
+    tipo: di
+    numero: null
+    anno: 2011
+    data: '2011-02-04'
+    titolo: Definizione dei criteri per il rilascio delle autorizzazioni di
+  sorgente: docx
+- id: di-2011-04-11
+  estremi:
+    tipo: di
+    numero: null
+    anno: 2011
+    data: '2011-04-11'
+    titolo: Verifiche periodiche attrezzature di lavoro di cui all’Allegato
+  sorgente: docx
+- id: di-2011-04-13
+  estremi:
+    tipo: di
+    numero: null
+    anno: 2011
+    data: '2011-04-13'
+    titolo: Disposizioni in attuazione dell’articolo 3, comma 3-bis, del dec
+  sorgente: docx
+- id: dpcm-2011-231
+  estremi:
+    tipo: dpcm
+    numero: 231
+    anno: 2011
+    data: '2011-11-28'
+    titolo: Regolamento di attuazione dell’articolo 3, comma 2, del decreto
+  sorgente: akn
+- id: asr-2011-221
+  estremi:
+    tipo: asr
+    numero: 221
+    anno: 2011
+    data: '2011-12-21'
+    titolo: Accordo Stato-Regioni 21 dicembre 2011, n. 221
+  sorgente: docx
+- id: asr-2011-223
+  estremi:
+    tipo: asr
+    numero: 223
+    anno: 2011
+    data: '2011-12-21'
+    titolo: Accordo Stato-Regioni 21 dicembre 2011, n. 223
+  sorgente: docx
+- id: di-2012-51
+  estremi:
+    tipo: di
+    numero: 51
+    anno: 2012
+    data: '2012-02-16'
+    titolo: Regolamento recante disposizioni in materia di tutela della salu
+  sorgente: akn
+- id: asr-2012-53
+  estremi:
+    tipo: asr
+    numero: 53
+    anno: 2012
+    data: '2012-02-22'
+    titolo: Accordo Stato-Regioni 22 febbraio 2012, n. 53
+  sorgente: docx
+- id: lg-2012-03-07
+  estremi:
+    tipo: lg
+    numero: null
+    anno: 2012
+    data: '2012-03-07'
+    titolo: Linea guida per il settore della musica e delle attivita' ricreative, ex art. 198
+  sorgente: docx
+- id: dm-2012-07-09
+  estremi:
+    tipo: dm
+    numero: null
+    anno: 2012
+    data: '2012-07-09'
+    titolo: Contenuti e modalità di trasmissione delle informazioni relative
+  sorgente: docx
+- id: asr-2012-07-25
+  estremi:
+    tipo: asr
+    numero: null
+    anno: 2012
+    data: '2012-07-25'
+    titolo: Accordo Stato-Regioni 25 luglio 2012
+  sorgente: docx
+- id: di-2012-11-30
+  estremi:
+    tipo: di
+    numero: null
+    anno: 2012
+    data: '2012-11-30'
+    titolo: “Procedure standardizzate” per la valutazione dei rischi di cui
+  sorgente: docx
+- id: di-2013-03-04
+  estremi:
+    tipo: di
+    numero: null
+    anno: 2013
+    data: '2013-03-04'
+    titolo: Decreto interministeriale 4 marzo 2013
+  sorgente: docx
+- id: di-2013-03-06
+  estremi:
+    tipo: di
+    numero: null
+    anno: 2013
+    data: '2013-03-06'
+    titolo: Criteri di qualificazione della figura del formatore per la salu
+  sorgente: docx
+- id: di-2013-03-27
+  estremi:
+    tipo: di
+    numero: null
+    anno: 2013
+    data: '2013-03-27'
+    titolo: Semplificazione in materia di informazione, formazione e sorvegl
+  sorgente: docx
+- id: dm-2014-02-13
+  estremi:
+    tipo: dm
+    numero: null
+    anno: 2014
+    data: '2014-02-13'
+    titolo: Recepimento delle procedure semplificate per l'adozione e la eff
+  sorgente: docx
+- id: di-2014-04-18
+  estremi:
+    tipo: di
+    numero: null
+    anno: 2014
+    data: '2014-04-18'
+    titolo: Informazioni da trasmettere all’organo di vigilanza in caso di c
+  sorgente: docx
+- id: di-2014-07-22
+  estremi:
+    tipo: di
+    numero: null
+    anno: 2014
+    data: '2014-07-22'
+    titolo: Disposizioni che si applicano agli spettacoli musicali, cinemato
+  sorgente: docx
+- id: di-2014-09-09
+  estremi:
+    tipo: di
+    numero: null
+    anno: 2014
+    data: '2014-09-09'
+    titolo: Modelli semplificati per la redazione del piano operativo di sic
+  sorgente: docx
+- id: di-2014-201
+  estremi:
+    tipo: di
+    numero: 201
+    anno: 2014
+    data: '2014-11-18'
+    titolo: Regolamento recante norme per l’applicazione, nell’ambito dell’a
+  sorgente: akn
+- id: di-2016-183
+  estremi:
+    tipo: di
+    numero: 183
+    anno: 2016
+    data: '2016-05-25'
+    titolo: Regolamento recante regole tecniche per la realizzazione e il fu
+  sorgente: akn
+- id: asr-2016-128
+  estremi:
+    tipo: asr
+    numero: 128
+    anno: 2016
+    data: '2016-07-07'
+    titolo: Accordo Stato-Regioni 7 luglio 2016, n. 128
+  sorgente: docx
+- id: did-2017-35
+  estremi:
+    tipo: did
+    numero: 35
+    anno: 2017
+    data: '2017-05-17'
+    titolo: Decreto interdirettoriale 17 maggio 2017, n. 35
+  sorgente: docx
+- id: dm-2018-61
+  estremi:
+    tipo: dm
+    numero: 61
+    anno: 2018
+    data: '2018-05-23'
+    titolo: Recepimento dello strumento di supporto, rivolto alle micro, pic
+  sorgente: docx
+- id: dr-2018-12
+  estremi:
+    tipo: dr
+    numero: 12
+    anno: 2018
+    data: '2018-06-06'
+    titolo: Decreto direttoriale 6 giugno 2018, n. 12
+  sorgente: docx
+- id: di-2019-01-22
+  estremi:
+    tipo: di
+    numero: null
+    anno: 2019
+    data: '2019-01-22'
+    titolo: Individuazione delle procedure di revisione, integrazione e appo
+  sorgente: docx
+- id: dl-2020-18
+  estremi:
+    tipo: dl
+    numero: 18
+    anno: 2020
+    data: '2020-03-17'
+    titolo: Misure di potenziamento del Servizio sanitario nazionale e di so
+  sorgente: akn
+- id: di-2021-02-11
+  estremi:
+    tipo: di
+    numero: null
+    anno: 2021
+    data: '2021-02-11'
+    titolo: Recepimento della direttiva (UE) 2019/130 e della direttiva (UE)
+  sorgente: docx
+- id: di-2021-12-20
+  estremi:
+    tipo: di
+    numero: null
+    anno: 2021
+    data: '2021-12-20'
+    titolo: Recepimento della direttiva n. 2019/1832/UE... per quanto riguar
+  sorgente: docx
+- id: di-2021-12-27
+  estremi:
+    tipo: di
+    numero: null
+    anno: 2021
+    data: '2021-12-27'
+    titolo: Recepimento della direttiva n. 2019/1833/UE... per quanto riguar
+  sorgente: docx
+- id: asr-2022-142
+  estremi:
+    tipo: asr
+    numero: 142
+    anno: 2022
+    data: '2022-07-27'
+    titolo: Accordo Stato-Regioni 27 luglio 2022, n. 142
+  sorgente: docx
+- id: di-2022-09-30
+  estremi:
+    tipo: di
+    numero: null
+    anno: 2022
+    data: '2022-09-30'
+    titolo: Definizione di criteri e modalità per le autorizzazioni alle der
+  sorgente: docx
+- id: dm-2022-171
+  estremi:
+    tipo: dm
+    numero: 171
+    anno: 2022
+    data: '2022-10-11'
+    titolo: Istituzione repertorio nazionale organismi paritetici
+  sorgente: docx
+- id: dd-2023-111
+  estremi:
+    tipo: dd
+    numero: 111
+    anno: 2023
+    data: '2023-09-20'
+    titolo: Decreto direttoriale 20 settembre 2023, n. 111
+  sorgente: docx
+- id: dd-2023-141
+  estremi:
+    tipo: dd
+    numero: 141
+    anno: 2023
+    data: '2023-11-16'
+    titolo: Decreto direttoriale 16 novembre 2023, n. 141
+  sorgente: docx
+- id: dm-2024-132
+  estremi:
+    tipo: dm
+    numero: 132
+    anno: 2024
+    data: '2024-09-18'
+    titolo: Regolamento relativo all’individuazione delle modalità di presen
+  sorgente: akn
+- id: dlgs-2008-81
+  estremi:
+    tipo: dlgs
+    numero: 81
+    anno: 2008
+    data: null
+    titolo: ''
+  sorgente: akn
+allegati_grafici:
+  cartella_lavoro: work/allegati_grafici
+  righe_spezzate_salto: 3
+  atto_estrazione: dlgs-2008-81
+  atti:
+    dlgs-2008-81:
+      pdf: <path-to-annex-pdf-dlgs-2008-81>
+      versione: corrente
+      edizione: []
+      allegati:
+        "3a": {pagine: [310, 311], tipo: testo, controllo_cas: false}
+        "7": {pagine: [353, 354], tipo: testo, controllo_cas: false}
+        "19": {pagine: [401, 407], tipo: testo, controllo_cas: false, sostituisce_akn: true,
+               differenza_akn: [
+                 {akn: "Controllo esistenza del libretto di cui all'autorizzazione ministeriale, rilasciata dal Ministero del Lavoro e della Previdenza Sociale", pdf: "GENERALE | Controllo esistenza del libretto di cui all’autorizzazione ministeriale, rilasciata dal Ministero del lavoro, della salute e delle politiche sociali | Visivo | Se non esiste il libretto, il ponteggio non può essere utilizzato. Occorre richiedere il libretto, che deve contenere tutti gli elementi del ponteggio, al fabbricante del ponteggio",
+                  nota: "una per scheda (A, B, C); ministero: nell'AKN «Ministero del Lavoro e della Previdenza Sociale», nel PDF del TU «Ministero del lavoro, della salute e delle politiche sociali»"},
+                 {akn: "Controllo esistenza del libretto di cui all'autorizzazione ministeriale, rilasciata dal Ministero del Lavoro e della Previdenza Sociale", pdf: "GENERALE | Controllo esistenza del libretto di cui all’autorizzazione ministeriale, rilasciata dal Ministero del lavoro, della salute e delle politiche sociali | Visivo | Se non esiste il libretto, il ponteggio non può essere utilizzato. Occorre richiedere il libretto, che deve contenere tutti gli elementi del ponteggio, al fabbricante del ponteggio",
+                  nota: "una per scheda (A, B, C); ministero: nell'AKN «Ministero del Lavoro e della Previdenza Sociale», nel PDF del TU «Ministero del lavoro, della salute e delle politiche sociali»"},
+                 {akn: "Se il controllo e' negativo, occorre: - Scartare l'elemento, o - Ripristinare la funzionalita' dell'elemento in conformita' alle modalita' previste dal fabbricante del ponteggio", pdf: "Controllo attacchi elementi : | Visivo e/o funzionale | Se il controllo è negativo occorre scartare l’elemento",
+                  nota: "scheda B, montante, «Controllo attacchi elementi»: nell'AKN la misura è scartare l'elemento o ripristinarne la funzionalità, nel PDF del TU solo scartare l'elemento"},
+                 {akn: "Controllo esistenza del libretto di cui all'autorizzazione ministeriale, rilasciata dal Ministero del Lavoro e della Previdenza Sociale", pdf: "GENERALE | Controllo esistenza del libretto di cui all’autorizzazione ministeriale, rilasciata dal Ministero del lavoro, della salute e delle politiche sociali | Visivo | Se non esiste il libretto, il ponteggio non può essere utilizzato. Occorre richiedere il libretto, che deve contenere tutti gli elementi del ponteggio, al fabbricante del ponteggio",
+                  nota: "una per scheda (A, B, C); ministero: nell'AKN «Ministero del Lavoro e della Previdenza Sociale», nel PDF del TU «Ministero del lavoro, della salute e delle politiche sociali»"},
+                 {akn: "Controllare che sia mantenuto un distacco congruente con il punto 2.1.4.3 dell'allegato XVIII o l'articolo 138, comma 2, della Sezione V tra il bordo interno dell'impalcato del ponteggio e l'opera servita.", pdf: "• Controllare che sia mantenuto un distacco congruente con il punto 2.1.4.3 dell’ALLEGATO XVIII o l’articolo 138, comma 2, della Sezione V del Titolo IV tra il bordo interno dell’impalcato del ponteggio e l’opera servita.",
+                  nota: "il PDF del TU ha in più «del Titolo IV»"}]}
+        "36": {pagine: [438, 443], tipo: testo, controllo_cas: false, sostituisce_akn: true,
+               differenza_akn: [
+                 {akn: "3 kHz ≤ f ≤ 10 MHz 3,8 ×10-4 f", pdf: "3 kHz ≤ f ≤ 10 MHz | 3,8 x10⁻⁴ f"},
+                 {akn: "Intervallo di frequenza [Vm-1 ] (valore di picco)", pdf: "Intervallo di frequenza | VLE relativi agli effetti sensoriali [Vm⁻¹] (valore di picco)"},
+                 {akn: "VA (E) inferiori per VA (E) superiori per l'intensita' del campo l'intensita' del campo Intervallo di elettrico [Vm-1 ] elettrico [Vm-1 ] frequenza (valori RMS) (valori RMS)", pdf: "Intervallo di frequenza | VA (E) inferiori per l’intensità del campo elettrico [Vm⁻¹] (valori RMS) | VA (E) superiori per l’intensità del campo elettrico [Vm⁻¹] (valori RMS)"},
+                 {akn: "1 ≤ f < 25 Hz 2,0 × 104 2,0 × 104", pdf: "1 ≤ f < 25 Hz | 2,0 x 10⁴ | 2,0 x 10⁴"},
+                 {akn: "25 ≤ f < 50 Hz 5,0 × 105 /f 2,0 × 104", pdf: "25 ≤ f < 50 Hz | 5,0 x 10⁵ /f | 2,0 x 10⁴"},
+                 {akn: "kHz 5,0 × 105 /f 1,0 × 106 /f", pdf: "50 Hz ≤ f < 1,64 kHz | 5,0 x 10⁵ /f | 1,0 x 10⁶/f"},
+                 {akn: "1,64 ≤ f < 3 kHz 5,0 × 105 /f 6,1 × 102", pdf: "1,64 ≤ f < 3 kHz | 5,0 x 10⁵ /f | 6,1 x 10²"},
+                 {akn: "MHz 1,7 × 102 6,1 × 102", pdf: "3 kHz ≤ f ≤ 10 MHz | 1,7 x 10² | 6,1 x 10²"},
+                 {akn: "Nota B1-2: i VA (E) inferiori e i VA (E) superiori sono valori efficaci (RMS) che sono pari ai valori di picco divisi per √2 per i campi sinusoidali. Nel caso di campi non sinusoidali, la valutazione dell'esposizione effettuata ai sensi dell'articolo 209 e' di norma basata sul metodo del picco ponderato, come descritto negli strumenti tecnici e specialistici per la riduzione dei livelli di rischio di cui all'articolo 28, comma 3-ter, del presente decreto. In tale ambito potranno altresi' essere indicate procedure alternative di valutazione scientificamente provate e validate, che conducano a risultati comparabili.", pdf: "Nota B1-2: i VA (E) inferiori e i VA (E) superiori sono valori efficaci (RMS) che sono pari ai valori di picco divisi per √2 per i campi sinusoidali. Nel caso di campi non sinusoidali, la valutazione dell’esposizione effettuata ai sensi dell’articolo 209 è di norma basata sul metodo del picco ponderato, come descritto negli strumenti tecnici e specialistici per la riduzione dei livelli di rischio di cui all’art. 28, comma 3-ter, del presente decreto. In tale ambito potranno altresì essere indicate procedure alternative di valutazione scientificamente provate e validate, che conducano a risultati comparabili.", nota: "differenza di testo: l'AKN scrive «articolo 28», il PDF della fonte «art. 28»"},
+                 {akn: "l'induzione magnetica per esposizione VA (B) inferiori VA (B) superiori localizzata per l'induzione per l'induzione degli", pdf: "Intervallo di frequenza | VA (B) inferiori per l’induzione magnetica [μT] (valori RMS) | VA (B) superiori per l’induzione magnetica [μT] (valori RMS) | VA (B) per l’induzione magnetica per esposizione localizzata degli arti [μT] (valori RMS)"},
+                 {akn: "Intervallo di magnetica [µT] magnetica [µT] arti [µT]", pdf: "Intervallo di frequenza | VA (B) inferiori per l’induzione magnetica [μT] (valori RMS) | VA (B) superiori per l’induzione magnetica [μT] (valori RMS) | VA (B) per l’induzione magnetica per esposizione localizzata degli arti [μT] (valori RMS)"},
+                 {akn: "frequenza (valori RMS) (valori RMS) (valori RMS)", pdf: "Intervallo di frequenza | VA (B) inferiori per l’induzione magnetica [μT] (valori RMS) | VA (B) superiori per l’induzione magnetica [μT] (valori RMS) | VA (B) per l’induzione magnetica per esposizione localizzata degli arti [μT] (valori RMS)"},
+                 {akn: "1 ≤ f < 8 Hz 2,0 × 105 /f2 3,0 × 105 /f 9,0 × 105 /f", pdf: "1 ≤ f < 8 Hz | 2,0 x 10⁵ /f² | 3,0 x 10⁵ /f | 9,0 x 10⁵ /f"},
+                 {akn: "8 ≤ f < 25 Hz 2,5 × 104 /f 3,0 × 105 /f 9,0 × 105 /f", pdf: "8 ≤ f < 25 Hz | 2,5 x 10⁴ /f | 3,0 x 10⁵ /f | 9,0 x 10⁵ /f"},
+                 {akn: "25 ≤ f < 300 Hz 1,0 × 103 3,0 × 105 /f 9,0 × 105 /f", pdf: "25 ≤ f < 300 Hz | 1,0 x 10³ | 3,0 x 10⁵ /f | 9,0 x 10⁵ /f"},
+                 {akn: "300 Hz ≤ f < 3 kHz 3,0 × 105 /f 3,0 × 105 /f 9,0 × 105 /f", pdf: "300 Hz ≤ f < 3 kHz | 3,0 x 10⁵ /f | 3,0 x 10⁵ /f | 9,0 x 10⁵ /f"},
+                 {akn: "3 kHz ≤ f ≤ 10 MHz 1,0 × 102 1,0 × 102 3,0 × 102", pdf: "3 kHz ≤ f ≤ 10 MHz | 1,0 x 10² | 1,0 x 10² | 3,0 x 10²"},
+                 {akn: "VLE relativi agli effetti sanitari [Wkg-1 ]", pdf: "VLE relativi agli effetti sanitari | Valori di SAR mediati per ogni periodo di sei minuti [Wkg⁻¹]"},
+                 {akn: "Intervallo di frequenza di energia nella testa (SA) [mJkg-1 ]", pdf: "Intervallo di frequenza | Assorbimento specifico locale di energia nella testa (SA) [mJkg⁻¹]"},
+                 {akn: "l'intensita' VA (B) per VA (S) per la del campo l'induzione densita' di", pdf: "Intervallo di frequenza | VA (E) per l’intensità del campo elettrico [V/m] (RMS) | VA (B) per l’induzione magnetica [μT] (RMS) | VA (S) per la densità di potenza [W/m²]"},
+                 {akn: "Intervallo di elettrico magnetica potenza", pdf: "Intervallo di frequenza | VA (E) per l’intensità del campo elettrico [V/m] (RMS) | VA (B) per l’induzione magnetica [μT] (RMS) | VA (S) per la densità di potenza [W/m²]"},
+                 {akn: "frequenza [V/m] (RMS) [µT] (RMS) [W/m²]", pdf: "Intervallo di frequenza | VA (E) per l’intensità del campo elettrico [V/m] (RMS) | VA (B) per l’induzione magnetica [μT] (RMS) | VA (S) per la densità di potenza [W/m²]"},
+                 {akn: "100 kHz ≤ f < 1 MHz 6,1 × 102 2,0 × 106 /f -", pdf: "100 kHz ≤ f < 1 MHz | 6,1 x 10² | 2,0 x 10⁶ /f | -"},
+                 {akn: "1 ≤ f < 10 MHz 6,1 × 108 /f 2,0 × 106 /f -", pdf: "1 ≤ f < 10 MHz | 6,1 x 10⁸ /f | 2,0 x 10⁶ /f | -"},
+                 {akn: "400 MHz ≤ f < 2 GHz 3 × 10-3 f½ 1,0 × 10-5 f½ -", pdf: "400 MHz ≤ f < 2 GHz | 3 x 10⁻³ f½ | 1,0 x10⁻⁵ f¹/² | -"},
+                 {akn: "2 ≤ f < 6 GHz 1,4 × 102 4,5 × 10-1 -", pdf: "2 ≤ f < 6 GHz | 1,4 x 10² | 4,5 x10⁻¹ | -"},
+                 {akn: "6 ≤ f ≤ 300 GHz 1,4 × 102 4,5 × 10-1 50", pdf: "6 ≤ f≤ 300 GHz | 1,4 x 10² | 4,5 x10⁻¹ | 50"},
+                 {akn: "VA (IC ) per la corrente VA (IL ) per la corrente Intervallo di di contatto stabile nel indotta in qualsiasi", pdf: "Intervallo di frequenza | VA (IC) per la corrente di contatto stabile nel tempo [mA] (RMS) | VA (IL) per la corrente indotta in qualsiasi arto [mA] (RMS)"},
+                 {akn: "frequenza tempo [mA] (RMS) arto [mA] (RMS)", pdf: "Intervallo di frequenza | VA (IC) per la corrente di contatto stabile nel tempo [mA] (RMS) | VA (IL) per la corrente indotta in qualsiasi arto [mA] (RMS)"}]}
+        "37": {pagine: [444, 457], tipo: formex, controllo_cas: false, sostituisce_akn: true,
+               differenza_akn: "l'AKN ha solo le intestazioni delle due parti, scritte «Allegato XXXVII - Parte II»; il testo ufficiale «Parte II»",
+               formex: {zip: <path-to-eurlex>/cellar_02006L0025-20190726_fmx4.zip,
+                        sha256: b9f02d9f72eb7797ebe17a1ba67a7401ac7c56a7318e1ee6687c2441179fca48,
+                        allegati: [1, 2], titoli: {"ALLEGATO I": "Parte I", "ALLEGATO II": "Parte II"},
+                        fonte: "direttiva 2006/25/CE, testo consolidato al 26/07/2019 (CELEX 02006L0025-20190726), Formex 4 dell'Ufficio delle pubblicazioni dell'Unione europea",
+                        tabelle_da_immagine: {"L_2006114IT.01005401.tif": 453, "L_2006114IT.01005501.tif": 454,
+                                              "L_2006114IT.01005601.tif": 455}}}
+        "45": {pagine: [471, 471], tipo: figura, controllo_cas: false}
+        "38": {pagine: [458, 460], tipo: testo, controllo_cas: true}
+        "43": {pagine: [465, 467], tipo: testo, controllo_cas: true}
+        "46": {pagine: [472, 484], tipo: testo, controllo_cas: false, sostituisce_akn: true,
+               differenza_akn: "il PDF ha l'elenco modificato dal D.I. 27/12/2021 (dir. 2019/1833/UE), l'AKN quello precedente"}
+    dlgs-1994-626:
+      pdf: <path-to-annex-pdf-dlgs-1994-626>
+      versione: "20080514"
+      edizione:
+        - '^Allegato così (?:sostituito|modificato)\b'
+        - '^\(Gazzetta Ufficiale [^)]*\)\*?\s*$'
+      allegati:
+        "3": {pagine: [58, 58], tipo: testo, controllo_cas: false}
+        "10": {pagine: [78, 78], tipo: figura, controllo_cas: false}
+        "11": {pagine: [79, 86], tipo: testo, controllo_cas: false}
+    dlgs-1996-493:
+      pdf: <path-to-annex-pdf-dlgs-1996-493>
+      versione: "20080514"
+      edizione:
+        - '^D\.Lgs 493/96 Pag\. \d+ di \d+\s*$'
+        - '^Allegato [IVXL]+\s*$'
+      immagini_edizione_sotto: 50
+      allegati:
+        "2": {pagine: [6, 10], tipo: testo_e_figure, controllo_cas: false}
+        "5": {pagine: [13, 13], tipo: testo_e_figure, controllo_cas: false}
+    di-2016-183:
+      pdf: <path-to-official-gazette-pdf>/so42_2016_226.pdf
+      sha256: 578b81e94dd35ee63ca5312c5b614e3c3a670cc39a9da9298f6a4089b53ddb11
+      fonte: "Gazzetta Ufficiale, Serie generale n. 226 del 27/09/2016, Supplemento ordinario n. 42"
+      versione: corrente
+      edizione:
+        - '^— \d+ —\s*$'
+        - '(?i)^allegato [a-f]\s*$'
+        - '^\d{1,2}-\d{1,2}-\d{4}\s+Supplemento ordinario n\. 42/L alla GAZZETTA UFFICIALE Serie generale - n\s*\.\s*226\s*$'
+      allegati:
+        "e": {pagine: [1001, 1005], tipo: testo, controllo_cas: false}
+        "f": {pagine: [1006, 1013], tipo: testo, controllo_cas: false}
+  didascalie: {distanza: 22, interlinea: 6, spazio: 12, gruppo: 12}
+  figure: figure
+  tabelle_da_immagine: {soglia_note: 0.9}
+  seconda_lettura:
+    minimo_caratteri: 5
+    pezzo_minimo: 4
+    greche_lette_latine: {α: a, γ: y, λ: a, μ: u}
+    greche_solo_nel_pezzo: {δ: a}
+  tu_sul_formex:
+    punteggiatura: '.,:;'
+    parola_minima: 4
+    somiglianza_parola: 0.8
+    differenza_lunghezza: 2
+    tratto_pagina: 8
+    celle_decise:
+      - atto: dlgs-2008-81
+        allegato: "37"
+        formex: 'occhio: cornea cristallino cristallin cute'
+        tu: 'occhio: cornea congiuntiva cristallino cute'
+        decisione: cella del TU riletta sulle due letture OCR
+      - atto: dlgs-2008-81
+        allegato: "37"
+        formex: 'Visible 400 — 700'
+        tu: 'Visibile 400 — 700'
+        decisione: correzione dichiarata
+  ocr:
+    dpi: 300
+    pagine_rasterizzate: work/xxxvii_pagine
+    tesseract: {eseguibile: <path-to-tesseract>,
+                tessdata: <path-to-tessdata>, lingua: ita, psm: 4}
+    sovrapposizione_verticale: 0.5
+  tolleranza_righe: 5
+  bordi_laterali: {righe: 3, tolleranza: 2.0, spessore_filetto: 1.5, larghezza_minima: 40}
+  simboli: {"\uf06d": "μ"}
+  differenza_corpo_nota: 1.0
+  paragrafi:
+    margine_a_capo: 40
+    inizio: '^(?:\d+[.)]\s|\(?[a-z]\)\s|\(\d+\)|\(\*+\)|\*+\s|[A-Z]:\s|NB:|Nota\s[A-Z]?\d+(?:-\d+)?:|[-•–]\s)'
+    parole_riquadro: 6
+  edizione_sezioni:
+    - '^(?:DECRETI ATTUATIVI|CIRCOLARI|INTERPELLI|GIURISPRUDENZA|SANZIONI)\s*$'
+  note_edizione: '(?i)\b(?:modificat|sostituit|abrogat|inserit|aggiunt|introdott|rettificat|soppress)\w*|\bin vigore\b|Gazzetta Ufficiale|\bG\.U\.'
+  controllo_indipendente:
+    correzioni:
+      - pagina: 459
+        valore: "231-945-8"
+        corretto: "231-954-8"
+        decisione: "Fluoro, numero CE nel PDF con la cifra di controllo errata"
+    righe_intestazione: 3
+    colonna_cas: '^(?:N\.\s*)?CAS\b'
+    colonna_ce: '^(?:EINECS|N\.\s*CE)\b'
+    cas: '(?<![\d-])\d{2,7}-\d{2}-\d(?![\d-])'
+    vuoto: '[-—–_]*'
+    valore: '\d+(?:[.,]\d+)?(?:\s*\(\s*\d+\s*\))*|(?:\d+(?:[.,]\d+)?\s*\(\s*\d+\s*\)\s*)+'
+    unita: ["mg/m³", "ppm", "f/ml"]
+  edizione:
+    - 'Pagina \d+ di \d+\s*$'
+    - '^D\.[lI]gs\. 9 Aprile 2008, n\. 81 - Testo Unico'
+    - '(?i)^[.…\s]+[^.…]*\bsoppress\w*[.…\s]*\d*$'
+    - '^ALLEGATO (?:[IVXLC]+|\d+[A-Z]?)(?:-\w+)?\d*\s*$'
+    - '^Richiami all[''’]Allegato'
+    - '^(?:RADIAZIONI OTTICHE|VALORI LIMITE DI ESPOSIZIONE PROFESSIONALE)\d*\s*$'
+
+aggiungi:
+  intestazione_massima: 200
+  gazzetta:
+    intestazioni:
+      - 'COPIA TRATTA DA GURITEL\s*[—-]\s*GAZZETTA UFFICIALE ON-LINE'
+      - '^\d{1,2}-\d{1,2}-\d{4}\s+(?:Supplemento\s+(?:ordinario|straordinario)\s+alla\s+GAZZETTA UFFICIALE|GAZZETTA UFFICIALE DELLA REPUBBLICA ITALIANA)\s+Serie generale\s*-\s*n\.\s*\d+\s*$'
+      - '^ö\s*\d+\s*ö$'
+    pagine_dichiarate:
+      - atto: dm-2004-329
+        allegato: b
+        pagine: [12]
+        motivo: "dopo la pagina 12 (Allegato B) il lettore prende anche la pagina 13, un'altra pagina di sole immagini che non e dell'allegato"
+        prova: "fascicolo gu_sg_2005_022_so10_20050128.pdf (Supplemento ordinario n. 10 alla GU n. 22 del 28/1/2005): la pagina 11 porta in testa «Allegato A», la 12 «Allegato B» (tabelle delle frequenze della riqualificazione periodica, gruppo 1 e gruppo 2); la 13 e la pagina «SCHEMA DI REGOLAMENTO RECANTE NORME PER LA MESSA IN SERVIZIO E UTILIZZAZIONE DELLE ATTREZZATURE A PRESSIONE ...» con l'indice degli articoli 1-16, senza intestazione di allegato; l'AKN ha due soli allegati, a e b"
+    allegato: '(?i)^allegato\s+([0-9IVXLC]+(?:[- ]?(?:bis|ter|quater))?|[A-Z])\s*$'
+    ocr_modelli:
+      - "PP-OCRv6_det_small.pth (rilevamento)"
+      - "ch_ptocr_mobile_v2.0_cls_mobile.pth (orientamento)"
+      - "PP-OCRv6_rec_small.pth (riconoscimento)"
+    ocr_allegati:
+      - atto: dm-2004-329
+        allegato: a
+        riferimento: "trascrizione manuale guardando l'immagine, non di una persona; contiene due errori propri noti («discolti» per «disciolti»)"
+        misura: {parole_riferimento: 179, parole_esatte: 177, parole_esatte_percento: 98.88, caratteri_giusti_percento: 99.14, parole_sbagliate_vicine: 0, parole_mancanti: 2, parole_in_piu: 0}
+      - atto: dm-2004-329
+        allegato: b
+        riferimento: "trascrizione manuale guardando l'immagine, non di una persona; contiene errori propri noti («discolti» per «disciolti», «liquefatti e disciolti o vapori»)"
+        misura: {parole_riferimento: 215, parole_esatte: 207, parole_esatte_percento: 96.28, caratteri_giusti_percento: 98.79, parole_sbagliate_vicine: 4, parole_mancanti: 4, parole_in_piu: 0}
+
+estrai:
+  sigle:
+    - {rx: '(?i)^(?:d\.\s*lgs\.?|dlgs|decreto legislativo)$', tipo: dlgs}
+    - {rx: '(?i)^(?:d\.\s*l\.?|dl|decreto[- ]legge)$', tipo: dl}
+    - {rx: '(?i)^(?:d\.\s*p\.\s*r\.?|dpr|decreto del presidente della repubblica)$', tipo: dpr}
+    - {rx: '(?i)^(?:d\.\s*p\.\s*c\.\s*m\.?|dpcm)$', tipo: dpcm}
+    - {rx: '(?i)^(?:d\.\s*m\.?|dm|decreto ministeriale)$', tipo: dm}
+    - {rx: '(?i)^(?:d\.\s*i\.?|di|decreto interministeriale)$', tipo: di}
+    - {rx: '(?i)^(?:l\.?|legge)$', tipo: legge}
+  denominazioni: {dm: DECRETO, di: DECRETO}
+  mesi: [gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ottobre, novembre, dicembre]
+  normattiva: {per_pagina: 50, tentativi: 4, attesa_secondi: 30, pagine_massime: 40,
+               senza_numero: ["", "0", "None"],
+               eli: "https://www.normattiva.it/eli/id/{anno}/{mese}/{giorno}/{codice}/CONSOLIDATED",
+               esportazione: "https://www.normattiva.it/esporta/attoCompleto",
+               html: {vigente_al: 'Vigente al:\s*(?P<giorno>\d{1,2})-(?P<mese>\d{1,2})-(?P<anno>\d{4})',
+                      data_atto: '(?:DECRETO|LEGGE)[A-Z\s-]*?\s(?P<giorno>\d{1,2})\s+(?P<mese>[a-z]+)\s+(?P<anno>\d{4})',
+                      allegato: '^(?:ALLEGATO|Allegato)\s+([IVXLC]+|\d+|[A-Z])\b'}}
+  versioni:
+    comuni: {python: 3.12.10, PyYAML: 6.0.3, jsonschema: 4.26.0}
+    normattiva: {requests: 2.34.2}
+    pdf: {pdfplumber: 0.11.10, pypdfium2: 5.11.0, pdfminer.six: "20260107", Pillow: 12.3.0, numpy: 2.5.1}
+    ocr: {rapidocr: 3.9.1, torch: 2.12.1+cu126, tesseract: 5.5.3}
+  pdf:
+    caratteri_minimi_nativo: 40
+    x_tolerance: 1.5
+    trattini_pdfium: ["\x02", "\ufffe"]
+    tolleranza_righe: 2.5
+    lettera_staccata: {lettera: '[A-ZÀ-Ý]', seguito: '[A-ZÀ-Ý]', distanza: 0.5}
+    legature: {stessa_riga: 1, sovrapposizione: 0.1, spazio_iniziale: 0.5, riga_spazio: 3}
+    glifi_non_decodificati:
+      - {glifo: "(cid:16)", carattere: "–", font: [Symbol, OpenSymbol, ArialUnicodeMS], pdfium: "\x10"}
+    colonne: {zona: [0.35, 0.65], fascia_corpo: [0.08, 0.92], vuoto_minimo: 5, righe_a_tutta_pagina: 15,
+              parole_minime: 40, margine_attraversamento: 1}
+    ocr: {psm: 3, margine_ritaglio: 12}
+    tabelle: {righe_minime: 2, colonne_minime: 2, margine: 1}
+    rientro: 5
+    margine_destro: 12
+    tolleranza_centrata: 30
+    fuori_flusso_massimo_per_pagina: 2
+    righe_edizione:
+      - '^\d{1,2}-\d{1,2}-\d{4}\s+.*GAZZETTA UFFICIALE'
+      - '^[—–-]\s*[\dIVXLC]+\s*[—–-]$'
+      - '^Supplemento ordinario alla .Gazzetta Uffi'
+    testatina_pezzi:
+      pezzi: ['^\d{1,2}-\d{1,2}-\d{4}$', '^Supplemento ordinario', 'GAZZETTA UFFICIALE', '^Serie generale\b']
+      chiave: 'GAZZETTA UFFICIALE'
+    ripresa_dopo_lacuna: '^(?:Visto|Visti|Vista|Viste|Considerato|Considerata|Ritenuto|Acquisit[oaie]|Sentit[oaie]|Udit[oaie]|Sulla proposta)\b'
+    rubrica_allegato:
+      maiuscolo: '[^a-zà-ÿ]*[A-ZÀ-Ý]{3}[^a-zà-ÿ]*'
+      rimando: '\((?:Articolo|Art\.|articolo)[^()]{0,60}\)'
+    testatina_gu: '^(?P<giorno>\d{1,2})-(?P<mese>\d{1,2})-(?P<anno>\d{4})\s+.*GAZZETTA UFFICIALE'
+    intestazione: '^(?P<denominazione>DECRETO LEGISLATIVO|DECRETO-LEGGE|DECRETO DEL PRESIDENTE DELLA REPUBBLICA|DECRETO DEL PRESIDENTE DEL CONSIGLIO DEI MINISTRI|DECRETO|LEGGE)\s+(?P<giorno>\d{1,2})\s*[º°]?\s+(?P<mese>[a-z]+)\s+(?P<anno>\d{4})\s*(?:,\s*n\.\s*(?P<numero>\d[\d ]*?))?\s*\.?\s*$'
+    tipi_intestazione:
+      DECRETO LEGISLATIVO: dlgs
+      DECRETO-LEGGE: dl
+      DECRETO DEL PRESIDENTE DELLA REPUBBLICA: dpr
+      DECRETO DEL PRESIDENTE DEL CONSIGLIO DEI MINISTRI: dpcm
+      DECRETO: dm
+      LEGGE: legge
+    tipi_generici: [dm]
+    fine_atto: ['^N\s?O\s?T\s?E$', '^AVVERTENZA:']
+    codice_redazionale: '\(\s*(\d{2}[A-Z]\d{5})\s*\)'
+    codice_in_coda: '^\(?\s*(\d{2}[A-Z]\d{5})\s*\)?$'
+    fine_frase: '[.;:]\s*$'
+    rubrica_e_comma: '^([^.;:]*?[^\s.;:])\s+(1\.\s+[A-ZÀ-Ý].*)$'
+    rubrica_caratteri: 250
+    paragrafi_codice: 4
+    paragrafi_titolo: 4
+    righe_rubrica: 3
+    inizio_preambolo: '^(?:(?:IL|LA|I)\s+[A-ZÀ-Ý\x27’ ]{3,}|Visto\b|Visti\b|La Camera dei deputati)'
+    fine_preambolo: '^(?:EMANA|ADOTTA|ADOTTANO|DECRETA|DECRETANO|PROMULGA)\b'
+    formula_seguente: '^(?:il|la|i|le)\s+seguent[ei]\b'
+    conclusioni: '^(?:Il presente (?:decreto|regolamento)[^.]{0,40}munit[oa] del sigillo|Dato a\s|Data a\s)'
+    data_e_luogo: '^(?:Dat[oa] a \S+|[A-ZÀ-Ý][a-zà-ù]+),\s+(?:addì\s+)?\d{1,2}\s*[º°]?\s+[a-z]+\s+\d{4}'
+    intestazione_allegato: '^(?:A\s?LLEGATO|Allegato)\s+([A-Z]|\d+|[IVXLC]+)(?:[\s-]*(?:bis|ter|quater))?\s*\.?\s*$'
+    contenitore: '^(?i:libro|parte|titolo|capo|sezione)\s+(?:[IVXLCDM]+|\d+|(?i:primo|secondo|terzo|quarto|quinto|unico))\b'
+    intestazione_breve: 40
+
+punti_allegati:
+  titolo_massimo: 150
+  regex:
+    punto: '^(?P<num>\d{1,3}(?:-[a-z]{3,10})?(?:\.\d{1,2})+)\.?(?:\s+(?=\S)|$)|^(?P<uno>\d{1,3}(?:-[a-z]{3,10})?)\.(?:\s+(?=\S)|(?=[A-ZÀ-Ý])|$)'
+    lettera: '^(?P<l>[a-z]{1,2})\)\s+(?=\S)'
+    trattino: '^[-–—]\s+(?=\S)'
+    contenitore: '^(?P<parola>PARTE|Parte|SEZIONE|Sezione)\s+(?P<n>[IVXLC]+|\d+)\b'
+    capitolo: '^(?P<parola>CAPITOLO|Capitolo)\s+(?P<n>[IVXLC]+|\d+)\s*$'
+    sottoallegato: '^(?:ALLEGATO|Allegato)\s+[IVXLC]+[.-](?P<n>\d+)\.?\s*$'
+    sezione_lettera: '^(?P<l>[A-Z]|[IVX]{2,5})[.)]\s+(?=[^\s\d])'
+    indice: '^(?i:indice|sommario)\.?$'
+  correzioni:
+    - atto: dlgs-2008-81
+      allegato: "4"
+      paragrafo: "2. 1.8.2."
+      tipo: numero
+      numero: "2.1.8.2"
+      etichetta: "2. 1.8.2."
+      prova: "AKN 008G0104_20260930.xml: «… 2. 1.8.2. Nei locali o luoghi di lavoro o di passaggio …» (fra 2.1.8.1 e 2.1.9); GU n. 101 del 30/4/2008, S.O. n. 108, p. 118: «2. 1.8.2. Nei locali o luoghi di lavoro o di passaggio», subito dopo 2.1.8.1"
+    - atto: dlgs-2008-81
+      allegato: "4"
+      paragrafo: "1.8 . 7. I sono protetti"
+      tipo: numero
+      numero: "1.8.7.1"
+      etichetta: "1.8 . 7. I"
+      prova: "catalogo Normattiva PLL_2008.zip, 2008-04-30_008G0104_ORIGINALE_V0.xml e ..._VIGENZA_2009-07-29_V5.xml: «… in modo tale che i lavoratori: 1.8 . 7. I sono protetti contro gli agenti atmosferici …»; ..._VIGENZA_2009-08-20_V6.xml, stesso punto: «1.8.7.1 sono protetti contro gli agenti atmosferici»"
+    - atto: dlgs-2008-81
+      allegato: "4"
+      paragrafo: "1.9 .3 Umidita"
+      tipo: numero
+      numero: "1.9.3"
+      etichetta: "1.9 .3"
+      prova: "catalogo Normattiva PLL_2008.zip, V0 e V5 dell'81: «… tale impianto non sia necessario. 1.9 .3 Umidita' 1.9.3.1 Nei locali chiusi di lavoro …»; V6: «1.9.3 Umidita' 1.9.3.1 Nei locali chiusi …»"
+    - atto: dlgs-2008-81
+      allegato: "4"
+      paragrafo: "5.5. I . Sono obbligate"
+      tipo: numero
+      numero: "5.5.1"
+      etichetta: "5.5. I ."
+      prova: "catalogo Normattiva PLL_2008.zip, V0 e V5 dell'81: «5.5. Cassetta di pronto soccorso: 5.5. I . Sono obbligate a tenere una cassetta di pronto soccorso: 5.5.1.1. le aziende industriali …»: il punto e' 5.5.1 (i suoi sottopunti sono 5.5.1.1, 5.5.1.2); il passo non c'e' piu' dalla V6"
+    - atto: dlgs-2008-81
+      allegato: "5"
+      paragrafo: "3. I dispositivi di sicurezza consistenti"
+      tipo: testo
+      prova: "catalogo Normattiva PLL_2008.zip, V0-V5 dell'81, allegato V parte II: «… si trovino in posizione di pericolo. 3. I dispositivi di sicurezza consistenti nel comando obbligato …» dopo il punto 3 gia' aperto; V6: «… in posizione di pericolo. I dispositivi di sicurezza consistenti nel comando obbligato …», paragrafo senza numero"
+    - atto: dlgs-2008-81
+      allegato: "5"
+      paragrafo: "4.5.2 Porte di accesso al vano"
+      tipo: testo
+      prova: "catalogo Normattiva PLL_2008.zip, V0-V5 dell'81, allegato V: «4.5.2 Accessi al vano. …» e poi di nuovo «4.5.2 Porte di accesso al vano. …», seguiti da 4.5.3 Installazioni particolari … 4.5.12; dalla V6 la numerazione e' rifatta (4.5.3 Porte di accesso al vano … 4.5.13). Nelle V0-V5 il secondo 4.5.2 resta testo dentro il punto 4.5.2 (le etichette seguenti restano quelle della fonte)"
+    - atto: dlgs-2008-81
+      allegato: "5"
+      paragrafo: "5.12.5"
+      occorrenza: 2
+      tipo: testo
+      prova: "catalogo Normattiva PLL_2008.zip, V0-V5 dell'81, allegato V: due paragrafi «5.12.5» (il primo prima di «Le reti paranavetta …», il secondo prima di «I pesi delle leve di pressione del subbio …»), poi «5.12.6 Gli impianti di tessitura …»; V6: «5.12.5 Le reti paranavetta», «5.12.6 I pesi delle leve», «5.12.7 Gli impianti». Nelle V0-V5 il secondo «5.12.5» resta testo dentro il punto 5.12.5 (occorrenza 2: nelle versioni con un solo «5.12.5» la voce non si applica)"
+    - atto: dlgs-2008-81
+      allegato: "15"
+      paragrafo: "I) l'indirizzo del cantiere"
+      tipo: testo
+      prova: "catalogo Normattiva PLL_2008.zip, V0-V5 dell'81, allegato XV, punto 2.1.2: «… esplicitata con: I) l'indirizzo del cantiere; 2) la descrizione …» (la cifra 1 scritta come la lettera I, letta come «sezione I»); V6: «… esplicitata con: 1) l'indirizzo del cantiere; 2) la descrizione …». Nelle V0-V5 la voce resta testo"
+    - atto: dlgs-2008-81
+      allegato: "25"
+      paragrafo: "3.1 Cartelli di divieto- Caratteristiche"
+      tipo: testo
+      prova: "catalogo Normattiva PLL_2008.zip, 2008-04-30_008G0104_ORIGINALE_V0.xml e ..._VIGENZA_2009-07-29_V5.xml, allegato XXV: «… 2.2. Il cartello va rimosso … 3. Cartelli da utilizzare 3.1 Cartelli di divieto- Caratteristiche intrinseche: - forma rotonda; … (il rosso deve coprire almeno il 35% della superficie del cartello). 3. Cartelli da utilizzare 3.1. Cartelli di divieto Caratteristiche intrinseche: - forma rotonda, …»; ..._VIGENZA_2009-08-20_V6.xml: una volta sola, «3. Cartelli da utilizzare 3.1. Cartelli di divieto Caratteristiche intrinseche: - forma rotonda, …»"
+    - atto: dlgs-2008-81
+      allegato: "25"
+      paragrafo: "3. Cartelli da utilizzare"
+      occorrenza: 2
+      tipo: testo
+      prova: "come la voce precedente: nelle V0-V5 due paragrafi «3. Cartelli da utilizzare», dalla V6 uno solo. Occorrenza 2: nelle versioni con un solo «3. Cartelli da utilizzare» la voce non si applica"
+    - atto: dlgs-2008-81
+      allegato: "5"
+      paragrafo: "3.1 3 Le macchine"
+      tipo: numero
+      numero: "3.1.3"
+      etichetta: "3.1 3"
+      prova: "AKN 008G0104_20260930.xml: «… 3.1 3 Le macchine adibite al sollevamento di carichi …» (fra 3.1.1 e 3.1.4); GU n. 101 del 30/4/2008, S.O. n. 108, p. 132: «3.1 3 Le macchine adibite al sollevamento di carichi»"
+    - atto: dlgs-2008-81
+      allegato: "5"
+      paragrafo: "4.5. 8 Apparecchi paracadute"
+      tipo: numero
+      numero: "4.5.8"
+      etichetta: "4.5. 8"
+      prova: "AKN 008G0104_20260930.xml: «… 4.5. 8 Apparecchi paracadute. …» (fra 4.5.7 e 4.5.10); GU n. 180 del 5/8/2009, S.O. n. 142 (D.Lgs. 106/2009), p. 101: «4.5. 8 Apparecchi paracadute.» (nella GU n. 101 del 30/4/2008, S.O. n. 108, p. 141, il punto era 4.5.7)"
+    - atto: dlgs-2008-81
+      allegato: "5"
+      paragrafo: "1. I grandi torni e gli alesatori"
+      tipo: punto_mancante
+      punto: "5.4.2"
+      prova: "AKN 008G0104_20260930.xml: «… mediante sostegno tubolare. 5.4.2 1. I grandi torni e gli alesatori …»; GU n. 101 del 30/4/2008, S.O. n. 108, p. 144: «… sostegno tubolare. 5.4.2 1. I grandi torni e gli alesatori …». Il numero 5.4.2 c'è: nell'AKN sta sulla stessa riga del comma 1 e il lettore lo lascia in coda al paragrafo prima (dove il testo resta); il punto si dichiara qui, implicito"
+    - atto: dlgs-2008-81
+      allegato: "16"
+      paragrafo: "a) utilizzare le stesse in completa sicurezza"
+      tipo: testo
+      prova: "AKN 008G0104_20260930.xml, un solo paragrafo: «… le modalita' operative da adottare per: a) utilizzare le stesse in completa sicurezza; b) mantenerle in piena funzionalita' nel tempo …»; GU n. 101 del 30/4/2008, S.O. n. 108, p. 206, stessa frase: le due voci sono parte della frase senza numero, non le lettere del punto 1 (che ha già le sue a)-g))"
+    - atto: dlgs-2008-81
+      allegato: "16"
+      paragrafo: "b) mantenerle in piena funzionalit"
+      tipo: testo
+      prova: "come la voce precedente: AKN 008G0104_20260930.xml e GU n. 101 del 30/4/2008, S.O. n. 108, p. 206, «… per: a) utilizzare […]; b) mantenerle in piena funzionalita' nel tempo …»"
+    - atto: dlgs-2008-81
+      allegato: "22"
+      paragrafo: "7. 8. misure di sicurezza"
+      tipo: numero
+      numero: "7.8"
+      etichetta: "7. 8."
+      prova: "AKN 008G0104_20260930.xml: «… 7.7. tipo e modalita' di realizzazione degli ancoraggi, 7. 8. misure di sicurezza da adottare in caso di cambiamento …»; GU n. 101 del 30/4/2008, S.O. n. 108, p. 249: «7. 8. misure di sicurezza da adottare in caso di cambiamento delle condizioni meteorologiche»"
+    - atto: dlgs-2008-81
+      allegato: "22"
+      paragrafo: "7. 9. misure di sicurezza"
+      tipo: numero
+      numero: "7.9"
+      etichetta: "7. 9."
+      prova: "AKN 008G0104_20260930.xml: «… pregiudizievoli alla sicurezza del ponteggio e dei lavoratori, 7. 9. misure di sicurezza da adottare contro la caduta di materiali e oggetti; 8. Illustrazione …»; GU n. 101 del 30/4/2008, S.O. n. 108, p. 249: «7. 9. misure di sicurezza da adottare contro la caduta di materiali e oggetti»"
+    - atto: dlgs-2020-101
+      allegato: "II"
+      paragrafo: "I. Materiali naturali"
+      tipo: testo
+      prova: "Gazzetta Ufficiale 12-8-2020, SO n. 29/L, gu_sg_2020_201_so29_20200812.pdf, p. 134 del fascicolo (p. 130 stampata): punto 8 dell'allegato II alla pubblicazione, «8. Elenco dei materiali da costruzione di cui dell'art. 29, comma 2» seguito da «I. Materiali naturali» con le voci a) Alum-shale, b) Materiali da costruzione o additivi di origine naturale ignea; AKN 20G00121_20261022.xml, allegato II, stesso elenco"
+    - atto: dlgs-2020-101
+      allegato: "II"
+      paragrafo: "II. Materiali che incorporano residui"
+      tipo: testo
+      prova: "Gazzetta Ufficiale 12-8-2020, SO n. 29/L, gu_sg_2020_201_so29_20200812.pdf, p. 135 del fascicolo (p. 131 stampata): «II. Materiali che incorporano residui dalle industrie che lavorano materiali radioattivi naturali tra cui:» con l'elenco puntato (ceneri volanti, fosfogesso, scorie di fosforo …), seconda voce dello stesso elenco del punto 8 (2 nella numerazione consolidata)"
+    - atto: dlgs-2020-101
+      allegato: "IX"
+      paragrafo: "a) l'aggiornamento, laddove necessario, della documentazione a suo tempo"
+      tipo: punto_mancante
+      punto: "6.8"
+      prova: "AKN 20G00121_20261022.xml, allegato IX: «e) obbligo di inoltrare, ogni cinque anni …, una relazione tecnica, sottoscritta … dall'esperto di radioprotezione.  6.8 La relazione tecnica di cui al punto 6.7, lettera e) contiene: a) l'aggiornamento, laddove necessario, della documentazione a suo tempo prodotta ai sensi del paragrafo 6.2.»; Gazzetta Ufficiale 12-8-2020, SO n. 29/L, gu_sg_2020_201_so29_20200812.pdf, p. 157 del fascicolo: «6.8 La relazione tecnica di cui al punto 6.7, lettera e) contiene: a) l'aggiornamento, …» (6.8 su una riga propria, fra 6.7 e 6.9). Il numero 6.8 sta in coda al paragrafo prima, dove il testo resta; il punto si dichiara qui, implicito"
+    - atto: dlgs-2020-101
+      allegato: "XI"
+      paragrafo: "2. Codice denunzia: Indicare il carattere"
+      tipo: sezione
+      prova: "Gazzetta Ufficiale 12-8-2020, SO n. 29/L, gu_sg_2020_201_so29_20200812.pdf, p. 168 del fascicolo (p. 164 stampata): sotto «Note esplicative», «1-ABM: Codice ABM del detentore …», «2. Codice denunzia: Indicare il carattere», «3. Data della denunzia …» fino a «21. Commento»: un elenco di note che ricomincia, distinto dai punti 1-8 delle istruzioni che stanno prima della tabella I; AKN 20G00121_20261022.xml, allegato XI, stesso ordine"
+    - atto: dlgs-2020-101
+      allegato: "XI"
+      paragrafo: "9. Sezioni da 12 a 14"
+      tipo: testo
+      prova: "Gazzetta Ufficiale 12-8-2020, SO n. 29/L, p. 168 del fascicolo: «c) ID: Sezione usata dall'esercente per proprie esigenze di gestione  9. Sezioni da 12 a 14 corrispondono rispettivamente alle sezioni da 14 a 16 dell'Allegato III al RE. IO. Sezioni da 15 a 19 Corrispondono rispettivamente alle sezioni da 24 a 28 dell'Allegato III al RE.  20. Data detenzione»: le note 12-14 e 15-19 sono fuse in un solo capoverso con i numeri «9.» e «IO.» (errore della Gazzetta, ripreso dall'AKN); non e il punto 9"
+    - atto: dlgs-2020-101
+      allegato: "XIII"
+      paragrafo: "c) LETTERA ABROGATA DAL D.LGS. 25 NOVEMBRE 2022"
+      tipo: testo
+      prova: "Gazzetta Ufficiale 12-8-2020, SO n. 29/L, p. 175 del fascicolo: l'elenco del punto 2.4 ha «c) tipo di impiego previsto per la sorgente …» e di seguito «c) indicazione della vita operativa prevista …» (due lettere c) nel testo originale); AKN 20G00121_20261022.xml: la seconda e il segnaposto «c) LETTERA ABROGATA DAL D.LGS. 25 NOVEMBRE 2022, N. 203;», che non e una lettera ma la marca dell'abrogazione"
+    - atto: dlgs-2020-101
+      allegato: "XVIII"
+      paragrafo: "2.2. N. provvedimento"
+      tipo: numero
+      numero: "2.2.2"
+      etichetta: "2.2."
+      prova: "Gazzetta Ufficiale 12-8-2020, SO n. 29/L, p. 239 del fascicolo: «2.2 Provvedimento autorizzativo  Indicare il tipo del provvedimento …  2.2.1 1 Prima autorizzazione  2 Modifica  3 Voltura  2.2.2 N. provvedimento  Riportare il numero del nulla osta …  2.2.3 Tipo provvedimento»; AKN 20G00121_20261022.xml: «2.2. N. provvedimento» fra 2.2.1 e 2.2.3 (manca l'ultima cifra)"
+
+  allegati_piatti:
+    - atto: legge-2000-388
+      allegato: "F"
+      motivo: "La Tabella F e un solo blocco di testo a caratteri (circa 58.500 caratteri, 2.757 a capo di impaginazione) in cui la stessa numerazione serve tre usi: l'indice dei 27 settori di intervento («10. - Artigiancassa»), le intestazioni delle sezioni («10. Artigiancassa.»: stesso numero, titolo spezzato a capo) e i codici di capitolo («2.2.1.2 - Edilizia») ripetuti una volta per ogni legge di spesa. Non c'e una struttura a punti: il lettore dei punti darebbe 45 id duplicati su 118 paragrafi. Resta tutto il testo, a paragrafi"
+      prova: "AKN Normattiva 000G0441_20261022.xml (sha256 7f1d7a3c24790a184a64d6dcb016126c73e76b31f249a6dcca62eb8627fcf900), ultimo attachment (doc name=\"Tabella F\", annesso_7), un unico <p> dalla riga 16224 alla 18952 del file. Indice dei settori: righe 16242-16270 («1. - Infrastrutture portuali ...» fino a «27. - Interventi diversi»; riga 16254 «10. - Artigiancassa», riga 16255 «11. - Interventi nel settore dei trasporti»). Le stesse voci come intestazioni di sezione: riga 16288 «2. Interventi a favore», 16429 «3. Interventi per», 17445 «10. Artigiancassa.», 17495 «11. Interventi nel». Codici di capitolo ripetuti: «2.2.1.2 - Edilizia» righe 16887, 17799, 18273, 18283; «3.2.1.46 - Sostegno» righe 17354, 17371, 17387, 17428; «6.2.1.16 - Fondo» righe 16304, 16356, 16367, 16388, 16402, 16422, 16820. L'AKN non ha pagine: la riga e il riferimento. La Gazzetta Ufficiale della legge (SO alla GU n. 302 del 29/12/2000) non e stata consultata"
+    - atto: legge-2000-388
+      allegato: "C"
+      motivo: "Tabella di bilancio a caratteri come la F: i codici di capitolo di una stessa famiglia («2.2.1.4», «2.2.1.6», poi «2.2.1.3») sono sparsi nel testo, fra le voci di altre famiglie («9.1.2.2», «4.1.1.0»). Letti come punti decimali, i figli della famiglia 2.2.1 si riuniscono sotto un solo padre implicito e il testo esce in un ordine diverso da quello della fonte: 27 tratti (1.939 caratteri) segnati persi dalla completezza contro la fonte grezza. Resta tutto il testo, a paragrafi, nell'ordine della fonte"
+      prova: "AKN Normattiva 000G0441_20261022.xml (sha256 7f1d7a3c24790a184a64d6dcb016126c73e76b31f249a6dcca62eb8627fcf900), attachment <doc name=\"Tabella C\">, righe 14407-15526 del file. Codici di capitolo nell'ordine del testo: «2.2.1.4 - Agenzia delle entrate» riga 14784, «2.2.1.6 - Agenzia del» riga 14799, «9.1.2.2 - Paesi in via di» riga 14895, «17.1.2.2», «18.1.2.2», «19.1.2.2» righe 14941-14945, «5.1.2.1 - Pesca» riga 15166, «4.1.1.0 - Funzionamento» riga 15339, poi di nuovo «2.2.1.3 - Agenzia nazionale per» riga 15420. Prova offline: uscita con la sola Tabella F piatta, controllo «completezza contro la fonte grezza» rosso su «all:Tabella C»"
+    - atto: dl-2003-269
+      allegato: "1"
+      motivo: "Nella stessa sezione dell'allegato 1 ci sono due elenchi distinti con le lettere a), b), c): i documenti che corredano la domanda di definizione degli illeciti edilizi e quelli con cui la domanda va integrata entro il 31 ottobre 2005 (in 7 versioni anche un terzo elenco che comincia con «a) l'attestazione del versamento del 30»). Non c'e una struttura a punti unica: il lettore dei punti da id duplicati (sez-d/lett-a, lett-b, lett-c). Resta tutto il testo, a paragrafi, nell'ordine della fonte"
+      prova: "AKN Normattiva 003G0303 V80 (2003-10-02_003G0303_VIGENZA_2027-01-01_V80.xml, sha256 f586c76c4ca2d7f4ca230a67cd4f0df3c5cbedf63a0593d0edb34446caf094f5), <doc name=\"Allegato 1\">: riga 8508 «a) dichiarazione del richiedente resa ai sensi dell'art 4 della», riga 8510 «b) quando l'opera abusiva supera i 450 metri cubi una perizia», «c) ulteriore documentazione eventualmente prescritta con norma regionale»; poi «La domanda di definizione degli illeciti edilizi deve essere integrata entro il ((31 ottobre 2005)) dalla:» e riga 8520 «a) denuncia in catasto dell'immobile oggetto di illecito edilizio ...», riga 8521 «b) denuncia ai fini dell'imposta comunale degli immobili ...», «c) ove dovuto, delle denunce ai fini della tassa per lo smaltimento dei rifiuti ...». Errore osservato in una lettura di prova senza questa voce: id duplicati in 81 versioni su 81"
+    - atto: dl-2003-269
+      allegato: "tecnico"
+      motivo: "L'Allegato tecnico comincia con l'indice delle sezioni («SEZIONE A - DEFINIZIONI», «SEZIONE B - ...», «SEZIONE C - OPERATIVITA' DELLA GARANZIA DELLO STATO», «SEZIONE D - ...») e poi riporta le sezioni stesse («A. DEFINIZIONI», ..., «C. OPERATIVITA' DELLA GARANZIA DELLO STATO»): il lettore dei punti legge come sezione sia la riga d'indice sia l'intestazione e da id duplicati (sez-c). Non c'e una struttura a punti unica: resta tutto il testo, a paragrafi, nell'ordine della fonte"
+      prova: "AKN Normattiva 003G0303 V80 (2003-10-02_003G0303_VIGENZA_2027-01-01_V80.xml, sha256 f586c76c4ca2d7f4ca230a67cd4f0df3c5cbedf63a0593d0edb34446caf094f5), <doc name=\"Allegato tecnico\"> (riga 8542): indice righe 8576-8579 («SEZIONE A - DEFINIZIONI» ... «SEZIONE D - REMUNERAZIONE DELLA GARANZIA E COMMISSIONI SPETTANTI A SACE S.P.A.»), sezioni righe 8582 «A. DEFINIZIONI», 8601 «B. CRITERI, ...», 8627 «C. OPERATIVITA' DELLA GARANZIA DELLO STATO», 8642 «D. REMUNERAZIONE ...». Errore osservato in una lettura di prova senza questa voce: id duplicati in V74-V80 (7 versioni su 81)"
+
+tabelle_caratteri:
+  una_cella:
+    escluse: [dlgs-1994-626]
+  separatore: '^[+|]?[-=_]{3,}(?:[+|][-=_]{3,})*[+|]?$'
+  valore_numerico: '^[<>≤≥]?(?:\d+(?:[.,]\d+)*|-\d+[.,]\d+)(?:[Ee][-+]?\d+)?%?\*?$|^-$'
+  righe_numeriche_minime: 3
+  etichetta_parole: 5
+  valore_forte: '\d[.,]\d|[Ee][-+]?\d|%'
+  righe_numeriche_deboli_minime: 8
+  etichetta_spezzata_parole: 4
+  seconda_lettura:
+    finestra_parole: 40
+    finestra_riga: 3
+    cella_corta: 4
+    atti:
+      dlgs-2020-101:
+        pdf: <path-to-official-gazette-pdf>/gu_sg_2020_201_so29_20200812.pdf
+        sha256: 0535d5cf0df852aeaaf09602c51965c9aaf20fae95a5ae7aeab4d48d7abe8c8f
+        nota: "GU SO n. 29 alla GU n. 201 del 12/08/2020, testo originale: le parti modificate o inserite dopo non ci sono"
+        allegati: {"1": [95, 130], "6": [142, 143], "10": [158, 165], "19": [248, 257], "24": [298, 304]}
+
+completezza_grezza:
+  motivi_scarto:
+    - segnaposto_abrogazione
+    - segnaposto_formato_grafico
+    - apparato_normattiva
+    - intestazione_atto
+    - materiale_edizione
+    - intestazione_ripetuta
+    - bordo_tabella
+    - sostituito_da_altra_fonte
+    - fuori_citazione
+    - rubrica_sostituita
+    - escluso_per_decisione
+  motivi_altra_fonte:
+    - versione_giorno_prima
+    - preambolo_altra_versione
+    - lettere_da_versione_precedente
+    - atto_modificante
+    - metadati_stessa_versione
+  perdite_nel_rapporto: 20
+
+forma_della_fonte: []
+
+correzioni_dalla_gazzetta:
+  - atto: dlgs-2008-81
+    allegato: "21"
+    prova: "AKN 008G0104_20260930.xml, allegato XXI (inserito tutto fra (( )), FRBRdate 2009-08-20): dopo ogni voce un'etichetta senza testo, «… mediante funi; b) c) operatori … dell'art. 116; d) e) eventuali altre figure … ecc.). f)» e «a) individuazione … formativo; b) c) tenuta del registro … corso; d) e) numero dei partecipanti … allievi); f) g) assenze ammesse … complessivo. h)». La Gazzetta del D.Lgs. 106/2009, che ha sostituito l'allegato XXI, da' a) b) c) e a) b) c) d), senza etichette vuote"
+    edizione: "GU n. 180 del 5/8/2009, S.O. n. 142 (D.Lgs. 106/2009), pp. 183-184: «a) lavoratori … mediante funi; b) operatori … dell'articolo 116; c) eventuali altre figure …» e «a) individuazione di un responsabile del progetto formativo; b) tenuta del registro di presenza …»"
+    gazzetta: {radice: gazzetta_pdf, file: gu_sg_2009_180_so142_20090805.pdf,
+               sha256: b4be9cef5859a16ae4a23df0a64ce95ea600b0b2ad798278d0d473bf11d952b9, pagine: [187, 188],
+               descrizione: "Supplemento ordinario n. 142 alla GU n. 180 del 5/8/2009 (D.Lgs. 3 agosto 2009, n. 106, che sostituisce l'allegato XXI), pagine 183-184 del fascicolo"}
+    paragrafi:
+      - akn: "a) lavoratori adibiti a lavori temporanei in quota con impiego di sistemi di accesso e posizionamento mediante funi; b)"
+        modifiche: [["mediante funi; b)", "mediante funi;"]]
+      - akn: "c) operatori con funzione di sorveglianza dei lavori di cui al punto a) come richiesto dal comma 1 lettera e) dell'art. 116; d)"
+        modifiche: [["c) operatori", "b) operatori"], ["116; d)", "116;"]]
+      - akn: "e) eventuali altre figure interessate (datori di lavoro, lavoratori autonomi, personale di vigilanza ed ispezione ecc.). f)"
+        modifiche: [["e) eventuali", "c) eventuali"], ["ecc.). f)", "ecc.)."]]
+      - akn: "a) individuazione di un responsabile del progetto formativo; b)"
+        modifiche: [["formativo; b)", "formativo;"]]
+      - akn: "c) tenuta del registro di presenza dei \"formandi\" da parte del soggetto che realizza il corso; d)"
+        modifiche: [["c) tenuta", "b) tenuta"], ["corso; d)", "corso;"]]
+      - akn: "e) numero dei partecipanti per ogni corso: massimo 20 unità. Per le attività pratiche il rapporto istruttore /allievi non deve essere superiore al rapporto di 1 a 4 (almeno 1 docente ogni 4 allievi); f) g) assenze ammesse: massimo 10% del monte orario complessivo. h)"
+        modifiche: [["e) numero", "c) numero"], ["allievi); f) g) assenze", "allievi); d) assenze"], ["complessivo. h)", "complessivo."]]
+
+alias_atti: {}
